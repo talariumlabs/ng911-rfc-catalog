@@ -63,16 +63,15 @@ for path in sorted(glob.glob("derived/rfc*.json"), key=lambda p: int(Path(p).ste
         md.append('<div class="badges">' + " ".join(_badge(f) for f in facets) + "</div>\n")
     if abstract:
         md.append("**Abstract**: " + abstract + "\n")
-    if ng911:
-        md.append(f"**NG911 use**: {ng911}\n")
+    #if ng911:
+        #md.append(f"**NG911 use**: {ng911}\n")
 
     # Canonical source links with brief descriptions
     u = urls_for_rfc(rfc)
     md.append("## Links\n")
     md.append("- [RFC Editor — Info page](%s)" % u["info"]) # stable metadata/obsoletes graph
-    md.append("- [RFC Editor — RFC page](%s)" % u["rfc_editor"]) # canonical HTML landing
-    md.append("- [RFC Editor — Raw text](%s)" % u["rfc_editor_txt"]) # plaintext (authoritative)
-    md.append("- [IETF Datatracker — Document](%s)" % u["datatracker"]) # state, relations, history
+    md.append("- [RFC Editor — Document](%s)" % u["rfc_editor"]) # canonical HTML landing
+    md.append("- [IETF Datatracker — Info page](%s)" % u["datatracker"]) # state, relations, history
     md.append("- [IETF Datatracker — HTML render](%s)\n" % u["datatracker_html"]) # convenient reading
 
     # ----- include ChatGPT summary if available -----

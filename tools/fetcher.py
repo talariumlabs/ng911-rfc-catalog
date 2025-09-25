@@ -31,23 +31,24 @@ def _read_seed() -> list[dict]:
 def _merge(seed_row: dict, rfce: dict, dt: dict, rel: dict) -> dict:
     rfc = int(seed_row["rfc"])
     urls = urls_for_rfc(rfc)
-    # Prefer Datatracker for stream/status/abstract; RFC Editor for published (fallbacks both ways)
-    status = (dt.get("status") or rfce.get("status") or "")
+    status = dt.get("status") or rfce.get("status") or ""
     stream = dt.get("stream") or "IETF"
-    published = (rfce.get("published") or dt.get("published") or "")
+    # Prefer RFCEditor for published date
+    published = rfce.get("published") or dt.get("published") or ""
+    info(f"Published:  {published}")
     title = dt.get("title") or rfce.get("title")# or seed_row.get("title","")
-    abstract = (dt.get("abstract") or rfce.get("abstract") or "")
+    abstract = dt.get("abstract") or rfce.get("abstract") or ""
     abstract = strip_standards_track(abstract)
     base = {
         "rfc": rfc,
         "title": title,
+        "abstract": abstract,
         "status": status,
         "stream": stream,
         "published": published,
         "obsoletes": rel.get("obsoletes") or rfce.get("obsoletes", []),
         "updated_by": rel.get("updated_by") or rfce.get("updated_by", []),
         "obsoleted_by": rel.get("obsoleted_by") or rfce.get("obsoleted_by", []),
-        "abstract": abstract,
         "sections_used": [],
         "artifacts": {
             "mime_types": [],

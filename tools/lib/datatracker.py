@@ -4,23 +4,36 @@ from tools.lib.http import get_json
 from tools.lib.urls import urls_for_rfc
 from tools.lib.log import info
 
+def _normalize_std_level(std_level: str) -> str:
+    if std_level == "/api/v1/name/stdlevelname/ps/":
+        return "Proposed Standard"
+    elif std_level == "/api/v1/name/stdlevelname/inf/":
+        return "Informational"
+    elif std_level == "/api/v1/name/stdlevelname/bcp/":
+        return "Best Current Practice"
+    elif std_level == "/api/v1/name/stdlevelname/exp/":
+        return "Experimental"
+    else:
+        raise ValueError(
+            f"Unknown std_level from DataTracker: {std_level}"
+        )
+
+
 def load_dt_doc(rfc: int) -> Dict[str, Any]:
     j = get_json(urls_for_rfc(rfc)["datatracker_api"])
     title = j.get("title") or ""
     abstract = (j.get("abstract") or "").strip()
     #stream = (j.get("stream") or {}).get("name") or "IETF"
     time = j.get("time") or ""
-    published = (time[:10] if time else "")
-    # Normalize state e.g., "Proposed Standard" → "PS"
-    state = (j.get("intended_std_level") or j.get("std_level") or j.get("type") or "")
-    state = (state or "").upper()
-    status = ("PS" if "PROPOSED" in state else
-              "STD" if "STANDARD" in state and "INTERNET" in state else
-              "BCP" if "BCP" in state else
-              "INFO" if "INFO" in state or "INFORMATIONAL" in state else
-              "EXP" if "EXPERIMENTAL" in state else "UNKNOWNSTATUS")
-    #return {"title": title, "abstract": abstract, "stream": stream, "published": published, "status": status}
-    return {"title": title, "abstract": abstract, "published": published, "status": status}
+    # This value is unreliable or has unclear semantics: e.g., reports RFC4119 (published in 2005) with a year of 2020
+    std_level = j.get("std_level") #or j.get("intended_std_level")
+    std_level = _normalize_std_level(std_level)
+    info(f"Level of RFC{rfc}: {status}")
+    return {
+        "title": title,
+        "abstract": abstract,
+        "published": time,
+        "status": std_level}
 
 def load_dt_relationships(rfc: int) -> Dict[str, List[int]]:
     j = get_json(urls_for_rfc(rfc)["relationships"])
