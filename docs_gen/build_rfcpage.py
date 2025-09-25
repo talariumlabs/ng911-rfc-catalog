@@ -24,8 +24,8 @@ for path in sorted(glob.glob("derived/rfc*.json"), key=lambda p: int(Path(p).ste
     meta = " ".join(t for t in [f"*{status}*".strip("*") and f"*{status}*", published] if t)
     if meta: md.append(meta + "\n")
     if facets: md.append('<div class="badges">' + " ".join(badge(f) for f in facets) + "</div>\n")
-    if abstract: md.append(abstract + "\n")
-    if ng911: md.append(f"**NG911 use.** {ng911}\n")
+    if abstract: md.append("**Abstract:**: " + abstract + "\n")
+    if ng911: md.append(f"**NG911 use**: {ng911}\n")
 
     arts = data.get("artifacts", {})
     flat = sum((arts.get(k, []) for k in ["mime_types","sip_headers","xml_elems","urns","dhcp_options","dns_labels"]), [])

@@ -1,20 +1,8 @@
 # tools/lib/datatracker.py
 from typing import Dict, Any, List
 from tools.lib.http import get_json
+from tools.lib.urls import urls_for_rfc
 from tools.lib.log import info
-
-def urls_for_rfc(rfc: int) -> Dict[str, str]:
-    n = str(rfc)
-    return {
-        "info":             f"https://www.rfc-editor.org/info/rfc{n}",
-        "rfc_editor":       f"https://www.rfc-editor.org/rfc/rfc{n}",
-        "rfc_editor_txt":   f"https://www.rfc-editor.org/rfc/rfc{n}.txt",
-        "rfc_editor_xml":   f"https://www.rfc-editor.org/rfc/rfc{n}.xml",
-        "datatracker":      f"https://datatracker.ietf.org/doc/rfc{n}/",
-        "datatracker_html": f"https://datatracker.ietf.org/doc/html/rfc{n}",
-        "datatracker_api":  f"https://datatracker.ietf.org/api/v1/doc/document/rfc{n}/",
-        "relationships":    f"https://datatracker.ietf.org/api/v1/doc/relateddocument/?doc=rfc{n}"
-    }
 
 def load_dt_doc(rfc: int) -> Dict[str, Any]:
     j = get_json(urls_for_rfc(rfc)["datatracker_api"])
@@ -30,7 +18,7 @@ def load_dt_doc(rfc: int) -> Dict[str, Any]:
               "STD" if "STANDARD" in state and "INTERNET" in state else
               "BCP" if "BCP" in state else
               "INFO" if "INFO" in state or "INFORMATIONAL" in state else
-              "EXP" if "EXPERIMENTAL" in state else "INFO")
+              "EXP" if "EXPERIMENTAL" in state else "UNKNOWNSTATUS")
     #return {"title": title, "abstract": abstract, "stream": stream, "published": published, "status": status}
     return {"title": title, "abstract": abstract, "published": published, "status": status}
 

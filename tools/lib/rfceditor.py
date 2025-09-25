@@ -1,11 +1,11 @@
 # tools/lib/rfceditor.py
 from typing import Dict, Any
-from tools.lib.http import get_json
+from tools.lib.http import get_json, get_text
+from tools.lib.urls import urls_for_rfc
 
 def load_rfc_meta(rfc: int) -> Dict[str, Any]:
     """RFC Editor per-RFC JSON: title, authors, status, dates, relations (when present)."""
-    url = f"https://www.rfc-editor.org/rfc/rfc{rfc}.json"
-    j = get_json(url)
+    j = get_json(urls_for_rfc(rfc)["rfc_editor_json"])
     # Field names vary a bit across ages; be defensive:
     title = j.get("title") or j.get("doc_title") or ""
     status = (j.get("current_status") or j.get("status") or "").upper()
@@ -19,3 +19,8 @@ def load_rfc_meta(rfc: int) -> Dict[str, Any]:
         "obsoletes": obsoletes, "obsoleted_by": obsoleted_by, "updated_by": updated_by,
         "abstract": abstract
     }
+
+def load_rfc_text(rfc: int) -> str:
+    """Text of an RFC from RFC editor."""
+    t = get_text(urls_for_rfc(rfc)["rfc_editor_txt"])
+    return t

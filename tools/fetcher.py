@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from tools.lib.log import info
-from tools.lib.rfceditor import load_rfc_meta
+from tools.lib.rfceditor import load_rfc_meta, load_rfc_text
 from tools.lib.datatracker import load_dt_doc, load_dt_relationships, urls_for_rfc
 
 DATA = Path("data/seed-index.json")
@@ -16,7 +16,7 @@ def _merge(seed_row: dict, rfce: dict, dt: dict, rel: dict) -> dict:
     rfc = int(seed_row["rfc"])
     urls = urls_for_rfc(rfc)
     # Prefer Datatracker for stream/status/abstract; RFC Editor for published (fallbacks both ways)
-    status = (dt.get("status") or rfce.get("status") or "INFO")
+    status = (dt.get("status") or rfce.get("status") or "")
     stream = dt.get("stream") or "IETF"
     published = (rfce.get("published") or dt.get("published") or "")
     title = dt.get("title") or rfce.get("title")# or seed_row.get("title","")
@@ -33,21 +33,38 @@ def _merge(seed_row: dict, rfce: dict, dt: dict, rel: dict) -> dict:
         "abstract": abstract,
         "sections_used": [],
         "artifacts": {
-            "mime_types": [], "sip_headers": [], "xml_elems": [],
-            "urns": [], "dhcp_options": [], "dns_labels": []
+            "mime_types": [],
+            "sip_headers": [],
+            "xml_elems": [],
+            "urns": [],
+            "dhcp_options": [],
+            "dns_labels": []
         },
         "iana_registries": [],
-        "references": {"normative": [], "informative": []},
+        "references": {
+            "normative": [],
+            "informative": []
+        },
         "summary": {
-            "problem": "", "mechanism": "", "artifacts": [],
-            "ng911_use": seed_row.get("ng911_use", ""), "gotchas": []
+            "artifacts": [],
+            "ng911_use": seed_row.get("ng911_use", ""),
+            "gotchas": []
         },
         "provenance": {
-            "source_urls": [urls["rfc_editor"], urls["datatracker"]],
-            "model": "", "prompt_version": "", "input_hash": ""
+            "source_urls": [
+                urls["rfc_editor"],
+                urls["datatracker"]
+            ],
+            "model": "",
+            "prompt_version": "",
+            "input_hash": ""
         },
-        "validation": {"schema_ok": True, "guardrails": {
-            "required_terms_present": [], "unknown_artifacts": [], "links_ok": True
+        "validation": {
+            "schema_ok": True, #TODO
+            "guardrails": {
+                "required_terms_present": [],
+                "unknown_artifacts": [],
+                "links_ok": True
         }},
         "last_checked": ""
     }
@@ -72,6 +89,10 @@ def refresh_all() -> None:
             rfce = load_rfc_meta(rfc)
         except Exception as e:
             info(f"RFC Editor JSON failed for {rfc}: {e}"); rfce = {}
+        try:
+            rfctxt = load_rfc_text(rfc)
+        except Exception as e:
+            info(f"RFC Editor TXT failed for {rfc}: {e}"); rfctxt = {}
         try:
             dt = load_dt_doc(rfc)
         except Exception as e:
