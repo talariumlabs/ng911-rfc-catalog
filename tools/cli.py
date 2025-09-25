@@ -20,5 +20,8 @@ def build():
 def serve():
     subprocess.check_call(["mkdocs", "serve"])
 
+@app.command()
+def fetch(): fetcher.refresh_all()  # convenience
+
 if __name__ == "__main__":
     app()
