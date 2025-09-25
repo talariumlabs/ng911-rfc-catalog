@@ -9,6 +9,22 @@ from tools.lib.datatracker import load_dt_doc, load_dt_relationships, urls_for_r
 DATA = Path("data/seed-index.json")
 OUT = Path("derived")
 
+# --- Utilities
+import re
+
+_SUFFIX = re.compile(r"\s*\[STANDARDS-TRACK\]\s*$")
+
+# For some reason, many RFCs have this suffix in their abstract when fetching .json metadata, even though it's not
+# displayed in user-facing representations. e.g., compare https://www.rfc-editor.org/rfc/rfc5870.html and
+# https://www.rfc-editor.org/rfc/rfc5870.json
+def strip_standards_track(s: str) -> str:
+    """
+    If s ends with "[STANDARDS-TRACK]" (optionally with trailing spaces),
+    remove that suffix, then trim surrounding whitespace.
+    """
+    return _SUFFIX.sub("", s).strip()
+
+# --- Rest
 def _read_seed() -> list[dict]:
     return json.loads(DATA.read_text(encoding="utf-8"))
 
@@ -20,7 +36,8 @@ def _merge(seed_row: dict, rfce: dict, dt: dict, rel: dict) -> dict:
     stream = dt.get("stream") or "IETF"
     published = (rfce.get("published") or dt.get("published") or "")
     title = dt.get("title") or rfce.get("title")# or seed_row.get("title","")
-    abstract = (dt.get("abstract") or rfce.get("abstract") or "").strip()
+    abstract = (dt.get("abstract") or rfce.get("abstract") or "")
+    abstract = strip_standards_track(abstract)
     base = {
         "rfc": rfc,
         "title": title,

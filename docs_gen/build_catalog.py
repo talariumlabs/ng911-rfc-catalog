@@ -3,8 +3,7 @@ import json, glob
 from collections import defaultdict
 from pathlib import Path
 from mkdocs_gen_files import open as mopen
-
-FACETS = ["Representation", "Acquisition", "Routing", "Conveyance", "Framework", "Privacy"]
+from tools.lib.categories import FACETS
 
 seed = json.loads(Path("data/seed-index.json").read_text(encoding="utf-8"))
 derived = {int(Path(p).stem[3:]): json.loads(Path(p).read_text())

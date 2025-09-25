@@ -1,7 +1,25 @@
+# --- Site metadata
 site_name: NG911 RFC Catalog
+site_description: Catalog of NG911-relevant IETF RFCs with summaries, links, and explanations
+site_url: https://rfcs.talariumlabs.io/
+
+# --- Repository integration (enables "Edit on GitHub" links) ---
+repo_url: https://github.com/talariumlabs/ng911-rfc-catalog
+repo_name: talariumlabs/ng911-rfc-catalog
+edit_uri: edit/main/
+
+# --- Styling and niceties
 theme:
-  name: dracula
-  features: [navigation.sections, content.code.copy]
+  name: material
+  features:
+    - navigation.sections
+    - navigation.tracking
+    - content.code.copy
+    - search.highlight
+    - navigation.top
+use_directory_urls: true
+
+# --- Plugins
 plugins:
   - search
   - macros
@@ -12,9 +30,22 @@ plugins:
         - docs_gen/build_nav.py
   - literate-nav:
       nav_file: SUMMARY.md
+
+# --- Assets
 extra_css:
   - assets/styles.css
 extra_javascript:
   - assets/catalog.js
+
+# --- Markdown configuration
 markdown_extensions:
   - def_list
+  - toc:
+      permalink: false
+
+# --- Global extra (social links etc.) ---
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/talariumlabs
+      name: GitHub
