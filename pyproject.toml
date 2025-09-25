@@ -20,7 +20,8 @@ dependencies = [
   "mkdocs-gen-files>=0.5",
   "mkdocs-literate-nav",
   "openai",
-  "mkdocs-dracula-theme"
+  "mkdocs-dracula-theme",
+  "tiktoken>=0.5"
 ]
 
 [project.scripts]

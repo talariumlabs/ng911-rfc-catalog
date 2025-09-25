@@ -5,6 +5,7 @@ from pathlib import Path
 from tools.lib.log import info
 from tools.lib.rfceditor import load_rfc_meta, load_rfc_text
 from tools.lib.datatracker import load_dt_doc, load_dt_relationships, urls_for_rfc
+from tools.lib.tokens import count_tokens
 
 DATA = Path("data/seed-index.json")
 OUT = Path("derived")
@@ -86,6 +87,14 @@ def _merge(seed_row: dict, rfce: dict, dt: dict, rel: dict) -> dict:
         }},
         "last_checked": ""
     }
+
+    # --- Add raw text token statistics (for chunking/cost planning) ---
+    _txt = load_rfc_text(rfc)
+    base["raw_text_tokens"] = count_tokens(_txt)            # OpenAI-style token estimate
+    base["raw_text_chars"]  = len(_txt)                     # optional, handy context
+    base["token_encoding"]  = "cl100k_base"                 # default used in count_tokens()
+
+
     return base
 
 def _write_if_changed(path: Path, data: dict) -> None:

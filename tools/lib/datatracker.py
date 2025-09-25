@@ -28,7 +28,6 @@ def load_dt_doc(rfc: int) -> Dict[str, Any]:
     # This value is unreliable or has unclear semantics: e.g., reports RFC4119 (published in 2005) with a year of 2020
     std_level = j.get("std_level") #or j.get("intended_std_level")
     std_level = _normalize_std_level(std_level)
-    info(f"Level of RFC{rfc}: {status}")
     return {
         "title": title,
         "abstract": abstract,

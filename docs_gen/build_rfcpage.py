@@ -2,6 +2,7 @@ import json, glob, re
 from pathlib import Path
 from mkdocs_gen_files import open as mopen
 from tools.lib.urls import urls_for_rfc
+from tools.lib.log import info
 
 seed = {int(x["rfc"]): x for x in json.loads(Path("data/seed-index.json").read_text("utf-8"))}
 
@@ -19,27 +20,6 @@ def _badge(f):
 def _year(published: str) -> str:
     m = re.search(r"\b(19|20)\d{2}\b", published or "")
     return m.group(0) if m else ""
-
-def _demote_headings(md: str, levels: int = 1) -> str:
-    """Demote Markdown heading levels by `levels` (e.g., # -> ##).
-    Caps at ###### and preserves code fences.
-    """
-    def repl(m):
-        hashes, rest = m.group(1), m.group(2)
-        new = '#' * min(6, len(hashes) + levels)
-        return f"{new}{rest}"
-    # Skip code fences: negative lookbehind for ``` blocks not trivial; simple approach: process non-fence lines only.
-    out = []
-    in_code = False
-    for line in md.splitlines(keepends=False):
-        if line.strip().startswith("```"):
-            in_code = not in_code
-            out.append(line)
-            continue
-        if not in_code:
-            line = re.sub(r"^(#{1,6})([ \t].*)$", repl, line)
-        out.append(line)
-    return "\n".join(out)
 
 for path in sorted(glob.glob("derived/rfc*.json"), key=lambda p: int(Path(p).stem[3:])):
     data = json.loads(Path(path).read_text("utf-8"))
@@ -74,6 +54,15 @@ for path in sorted(glob.glob("derived/rfc*.json"), key=lambda p: int(Path(p).ste
     md.append("- [IETF Datatracker — Info page](%s)" % u["datatracker"]) # state, relations, history
     md.append("- [IETF Datatracker — HTML render](%s)\n" % u["datatracker_html"]) # convenient reading
 
+        # Token estimate (renders under the title/meta)
+    tokens = data.get("raw_text_tokens")
+    chars = data.get("raw_text_chars")
+    if isinstance(tokens, int) and tokens > 0:
+        md.append(f'<div class="rfc-meta">Character count: {chars:,}</div>\n')
+        md.append(f'<div class="rfc-meta">Token estimate (ChatGPT): {tokens:,}</div>\n')
+    else:
+        info("Something has gone terribly WRONG!")
+
     # ----- include ChatGPT summary if available -----
     sum_path = Path(f"summaries/rfc{rfc}.md")
     if sum_path.exists():
@@ -81,6 +70,43 @@ for path in sorted(glob.glob("derived/rfc*.json"), key=lambda p: int(Path(p).ste
         demoted = _demote_headings(raw, levels=1)
         md.append("## Summary (Generated with AI)\n\n")
         md.append(demoted.strip() + "\n")
+
+        # ----- include ChatGPT summary if available -----
+    sum_path = Path(f"summaries/rfc{rfc}.json")
+    if sum_path.exists():
+        info(f"Inserting summary data for RFC{rfc}: {sum_path}")
+
+        raw = sum_path.read_text(encoding="utf-8").strip()
+
+        # Parse tolerant JSON (handles accidental code fences)
+        def _parse_json(s: str) -> dict:
+            s = s.strip()
+            # strip fenced blocks if present
+            if s.startswith("```"):
+                s = re.sub(r"^```(?:json)?\s*", "", s)
+                s = re.sub(r"\s*```$", "", s)
+                # grab outermost braces if there’s any leading/trailing noise
+            i, j = s.find("{"), s.rfind("}")
+            if i != -1 and j != -1 and j > i:
+                s = s[i:j+1]
+            return json.loads(s)
+        try:
+            obj = _parse_json(raw)
+        except Exception:
+            obj = None
+
+        if obj:
+            md.append("## Summary (Generated with AI)\n\n")
+            fields = [
+                ("summary_tagline", "Summary tagline"),
+                ("problems",       "Problems"),
+                ("contributions",  "Contributions"),
+                ("ng911_stage",    "NG911 stage"),
+            ]
+        for key, label in fields:
+            val = (obj.get(key) or "").strip()
+            if val:
+                md.append(f"### {label}\n\n{val}\n\n")
 
     with mopen(f"rfc/{rfc}.md", "w") as f:
         f.write("\n".join(md))

@@ -2,12 +2,14 @@
 import subprocess, typer, shutil
 import json, time
 from pathlib import Path
+import re
 from rich.console import Console
 from rich.table import Table
 from tools import fetcher, extractor, summarizer, validator
 from tools.lib.log import info
 from tools.lib.http import clear_cache
 from tools.lib.settings import CACHE_DIR
+from typing import List, Optional
 
 app = typer.Typer(help="NG911 RFC Catalog CLI")
 
@@ -76,12 +78,33 @@ def ls_cache(json_output: bool = typer.Option(False, help="Emit JSON instead of 
                       r["type"], r["url"])
     Console().print(table)
 
-
 @app.command()
-def summarize(rfc: int = typer.Option(None, help="Only summarize this RFC number"),
-              force: bool = typer.Option(False, help="Overwrite existing summaries")):
-    if rfc is not None:
-        summarizer.summarize_one(rfc, force=force)
+def summarize(
+    rfc: Optional[List[str]] = typer.Option(
+        None, "--rfc", "-r",
+        help="RFC number(s). May be repeated (e.g., --rfc 4119 --rfc 6442) "
+             "or comma-separated (e.g., --rfc 4119,6442,5986). If omitted, summarize all in seed."
+    ),
+    force: bool = typer.Option(False, help="Overwrite existing summaries"),
+):
+    def _parse_rfcs(values: Optional[List[str]]) -> List[int]:
+        if not values:
+            return []
+        nums: List[int] = []
+        for v in values:
+            for tok in re.split(r"[,\s]+", v.strip()):
+                if not tok:
+                    continue
+                if not tok.isdigit():
+                    raise typer.BadParameter(f"Not an RFC number: {tok!r}")
+                nums.append(int(tok))
+        # de-dup, preserve order
+        return list(dict.fromkeys(nums))
+
+    rfcs = _parse_rfcs(rfc)
+    if rfcs:
+        for n in rfcs:
+            summarizer.summarize_one(n, force=force)
     else:
         summarizer.summarize_all(force=force)
 
