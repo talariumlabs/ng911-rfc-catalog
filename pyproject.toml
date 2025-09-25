@@ -19,6 +19,7 @@ dependencies = [
   "mkdocs-macros-plugin>=1.0",
   "mkdocs-gen-files>=0.5",
   "mkdocs-literate-nav",
+  "openai"
 ]
 
 [project.scripts]

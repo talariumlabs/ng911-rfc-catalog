@@ -76,5 +76,16 @@ def ls_cache(json_output: bool = typer.Option(False, help="Emit JSON instead of 
                       r["type"], r["url"])
     Console().print(table)
 
+
+@app.command()
+def summarize(rfc: int = typer.Option(None, help="Only summarize this RFC number"),
+              force: bool = typer.Option(False, help="Overwrite existing summaries")):
+    if rfc is not None:
+        summarizer.summarize_one(rfc, force=force)
+    else:
+        summarizer.summarize_all(force=force)
+
 if __name__ == "__main__":
     app()
+
+

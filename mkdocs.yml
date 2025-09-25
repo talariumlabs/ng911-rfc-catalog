@@ -16,3 +16,5 @@ extra_css:
   - assets/styles.css
 extra_javascript:
   - assets/catalog.js
+markdown_extensions:
+  - def_list
