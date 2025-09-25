@@ -1,0 +1,536 @@
+[
+  {
+    "rfc": 4119,
+    "title": "A Presence-based GEOPRIV Location Object Format (PIDF-LO)",
+    "wg": "GEOPRIV",
+    "facets": ["Representation"],
+    "priority": "core",
+    "urls": {
+      "rfc_editor": "https://www.rfc-editor.org/info/rfc4119",
+      "datatracker": "https://datatracker.ietf.org/doc/rfc4119/"
+    },
+    "ng911_use": "Base XML format (PIDF-LO) for conveying location."
+  },
+  {
+    "rfc": 4589,
+    "title": "Location Types Registry",
+    "wg": "GEOPRIV",
+    "facets": ["Representation"],
+    "priority": "supporting",
+    "urls": {
+      "rfc_editor": "https://www.rfc-editor.org/info/rfc4589",
+      "datatracker": "https://datatracker.ietf.org/doc/rfc4589/"
+    },
+    "ng911_use": "Registry of standardized location-type labels used in PIDF-LO."
+  },
+  {
+    "rfc": 4676,
+    "title": "DHCP Option for Civic Addresses Configuration Information",
+    "wg": "GEOPRIV",
+    "facets": ["Acquisition"],
+    "priority": "supporting",
+    "urls": {
+      "rfc_editor": "https://www.rfc-editor.org/info/rfc4676",
+      "datatracker": "https://datatracker.ietf.org/doc/rfc4676/"
+    },
+    "ng911_use": "Early DHCP civic option (superseded by RFC 4776)."
+  },
+  {
+    "rfc": 4776,
+    "title": "DHCPv4 and DHCPv6 Option for Civic Addresses Configuration Information",
+    "wg": "GEOPRIV",
+    "facets": ["Acquisition"],
+    "priority": "supporting",
+    "urls": {
+      "rfc_editor": "https://www.rfc-editor.org/info/rfc4776",
+      "datatracker": "https://datatracker.ietf.org/doc/rfc4776/"
+    },
+    "ng911_use": "DHCP-based delivery of civic addresses to endpoints."
+  },
+  {
+    "rfc": 5012,
+    "title": "Requirements for Emergency Context Resolution with Internet Technologies",
+    "wg": "ECRIT",
+    "facets": ["Framework"],
+    "priority": "core",
+    "urls": {
+      "rfc_editor": "https://www.rfc-editor.org/info/rfc5012",
+      "datatracker": "https://datatracker.ietf.org/doc/rfc5012/"
+    },
+    "ng911_use": "Problem statement and requirements for IP-based emergency calling."
+  },
+  {
+    "rfc": 5031,
+    "title": "A Uniform Resource Name (URN) for Emergency and Other Well-Known Services",
+    "wg": "ECRIT",
+    "facets": ["Routing"],
+    "priority": "core",
+    "urls": {
+      "rfc_editor": "https://www.rfc-editor.org/info/rfc5031",
+      "datatracker": "https://datatracker.ietf.org/doc/rfc5031/"
+    },
+    "ng911_use": "Defines service URNs (e.g., urn:service:sos) used for emergency call routing."
+  },
+  {
+    "rfc": 5069,
+    "title": "Security Threats and Requirements for Emergency Call Marking and Mapping",
+    "wg": "ECRIT",
+    "facets": ["Framework", "Privacy"],
+    "priority": "supporting",
+    "urls": {
+      "rfc_editor": "https://www.rfc-editor.org/info/rfc5069",
+      "datatracker": "https://datatracker.ietf.org/doc/rfc5069/"
+    },
+    "ng911_use": "Threat model and security requirements for emergency call signaling and mapping."
+  },
+  {
+    "rfc": 5139,
+    "title": "Revised Civic Location Format for PIDF-LO",
+    "wg": "GEOPRIV",
+    "facets": ["Representation"],
+    "priority": "core",
+    "urls": {
+      "rfc_editor": "https://www.rfc-editor.org/info/rfc5139",
+      "datatracker": "https://datatracker.ietf.org/doc/rfc5139/"
+    },
+    "ng911_use": "Updated civic address fields (street, municipality, etc.) for PIDF-LO."
+  },
+  {
+    "rfc": 5222,
+    "title": "LoST: A Location-to-Service Translation Protocol",
+    "wg": "ECRIT",
+    "facets": ["Routing"],
+    "priority": "core",
+    "urls": {
+      "rfc_editor": "https://www.rfc-editor.org/info/rfc5222",
+      "datatracker": "https://datatracker.ietf.org/doc/rfc5222/"
+    },
+    "ng911_use": "Maps caller location + service URN to PSAP URIs (routing)."
+  },
+  {
+    "rfc": 5223,
+    "title": "Discovering LoST Servers Using DHCP",
+    "wg": "ECRIT",
+    "facets": ["Acquisition", "Routing"],
+    "priority": "supporting",
+    "urls": {
+      "rfc_editor": "https://www.rfc-editor.org/info/rfc5223",
+      "datatracker": "https://datatracker.ietf.org/doc/rfc5223/"
+    },
+    "ng911_use": "Client discovery of LoST servers via DHCP."
+  },
+  {
+    "rfc": 5491,
+    "title": "PIDF-LO Usage Clarification, Considerations, and Recommendations",
+    "wg": "GEOPRIV",
+    "facets": ["Representation"],
+    "priority": "supporting",
+    "urls": {
+      "rfc_editor": "https://www.rfc-editor.org/info/rfc5491",
+      "datatracker": "https://datatracker.ietf.org/doc/rfc5491/"
+    },
+    "ng911_use": "Profiles and GML subset for interoperable PIDF-LO."
+  },
+  {
+    "rfc": 5580,
+    "title": "Carrying Location Objects in RADIUS and Diameter",
+    "wg": "GEOPRIV",
+    "facets": ["Conveyance"],
+    "priority": "supporting",
+    "urls": {
+      "rfc_editor": "https://www.rfc-editor.org/info/rfc5580",
+      "datatracker": "https://datatracker.ietf.org/doc/rfc5580/"
+    },
+    "ng911_use": "Transports PIDF-LO in AAA; useful in access-network assisted calling."
+  },
+  {
+    "rfc": 5606,
+    "title": "Implications of 'retransmission-allowed' for SIP Location Conveyance",
+    "wg": "GEOPRIV",
+    "facets": ["Privacy", "Conveyance"],
+    "priority": "supporting",
+    "urls": {
+      "rfc_editor": "https://www.rfc-editor.org/info/rfc5606",
+      "datatracker": "https://datatracker.ietf.org/doc/rfc5606/"
+    },
+    "ng911_use": "Privacy control for onward sharing of location embedded in SIP."
+  },
+  {
+    "rfc": 5687,
+    "title": "GEOPRIV L7 Location Configuration Protocol: Problem Statement and Requirements",
+    "wg": "GEOPRIV",
+    "facets": ["Framework"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc5687","datatracker": "https://datatracker.ietf.org/doc/rfc5687/"},
+    "ng911_use": "Requirements that led to HELD (endpoint ↔ LIS)."
+  },
+  {
+    "rfc": 5774,
+    "title": "Civic Address Considerations for PIDF-LO and IANA Registry Definition (BCP 154)",
+    "wg": "GEOPRIV",
+    "facets": ["Representation"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc5774","datatracker": "https://datatracker.ietf.org/doc/rfc5774/"},
+    "ng911_use": "Guidance and registries for civic addressing in PIDF-LO."
+  },
+  {
+    "rfc": 5808,
+    "title": "Requirements for a Location-by-Reference Mechanism",
+    "wg": "GEOPRIV",
+    "facets": ["Representation", "Conveyance"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc5808","datatracker": "https://datatracker.ietf.org/doc/rfc5808/"},
+    "ng911_use": "Sets the stage for by-reference location (HELD dereference)."
+  },
+  {
+    "rfc": 5870,
+    "title": "A Uniform Resource Identifier for Geographic Locations ('geo' URI)",
+    "wg": "GEOPRIV",
+    "facets": ["Representation"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc5870","datatracker": "https://datatracker.ietf.org/doc/rfc5870/"},
+    "ng911_use": "Standard URI form for lat/long; occasionally used in diagnostics."
+  },
+  {
+    "rfc": 5964,
+    "title": "Specifying Holes in LoST Service Boundaries",
+    "wg": "ECRIT",
+    "facets": ["Routing"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc5964","datatracker": "https://datatracker.ietf.org/doc/rfc5964/"},
+    "ng911_use": "Allows exclusion zones in PSAP boundary polygons."
+  },
+  {
+    "rfc": 5985,
+    "title": "HTTP-Enabled Location Delivery (HELD)",
+    "wg": "GEOPRIV",
+    "facets": ["Acquisition"],
+    "priority": "core",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc5985","datatracker": "https://datatracker.ietf.org/doc/rfc5985/"},
+    "ng911_use": "Endpoint obtains location (by-value or reference) from a LIS over HTTP."
+  },
+  {
+    "rfc": 5986,
+    "title": "Discovering the Local Location Information Server (LIS)",
+    "wg": "GEOPRIV",
+    "facets": ["Acquisition"],
+    "priority": "core",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc5986","datatracker": "https://datatracker.ietf.org/doc/rfc5986/"},
+    "ng911_use": "Endpoint discovery of LIS via DNS mechanisms."
+  },
+  {
+    "rfc": 6155,
+    "title": "Use of Device Identity in HELD",
+    "wg": "GEOPRIV",
+    "facets": ["Acquisition", "Privacy"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc6155","datatracker": "https://datatracker.ietf.org/doc/rfc6155/"},
+    "ng911_use": "Allows device identity to authenticate HELD requests."
+  },
+  {
+    "rfc": 6197,
+    "title": "LoST Service List Boundary Extension",
+    "wg": "ECRIT",
+    "facets": ["Routing"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc6197","datatracker": "https://datatracker.ietf.org/doc/rfc6197/"},
+    "ng911_use": "Service list boundary metadata for LoST."
+  },
+  {
+    "rfc": 6225,
+    "title": "DHCP Options for Coordinate-Based Location Configuration Information",
+    "wg": "GEOPRIV",
+    "facets": ["Acquisition"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc6225","datatracker": "https://datatracker.ietf.org/doc/rfc6225/"},
+    "ng911_use": "DHCP distribution of geodetic coordinates to endpoints."
+  },
+  {
+    "rfc": 6280,
+    "title": "An Architecture for Location and Location Privacy in Internet Applications (BCP 160)",
+    "wg": "GEOPRIV",
+    "facets": ["Privacy", "Framework"],
+    "priority": "core",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc6280","datatracker": "https://datatracker.ietf.org/doc/rfc6280/"},
+    "ng911_use": "Privacy architecture guiding storage/use/sharing of location."
+  },
+  {
+    "rfc": 6442,
+    "title": "Location Conveyance for the Session Initiation Protocol (SIP)",
+    "wg": "SIPCORE",
+    "facets": ["Conveyance", "Routing"],
+    "priority": "core",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc6442","datatracker": "https://datatracker.ietf.org/doc/rfc6442/"},
+    "ng911_use": "Defines SIP Geolocation header and routing based on target location."
+  },
+  {
+    "rfc": 6443,
+    "title": "Framework for Emergency Calling Using Internet Multimedia",
+    "wg": "ECRIT",
+    "facets": ["Framework"],
+    "priority": "core",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc6443","datatracker": "https://datatracker.ietf.org/doc/rfc6443/"},
+    "ng911_use": "High-level framework tying together location, routing, and SIP signaling."
+  },
+  {
+    "rfc": 6444,
+    "title": "Location Hiding: Problem Statement and Requirements",
+    "wg": "ECRIT",
+    "facets": ["Privacy"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc6444","datatracker": "https://datatracker.ietf.org/doc/rfc6444/"},
+    "ng911_use": "Protects PSAP topology while enabling call routing."
+  },
+  {
+    "rfc": 6447,
+    "title": "Filtering Location Notifications in SIP",
+    "wg": "GEOPRIV",
+    "facets": ["Conveyance", "Privacy"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc6447","datatracker": "https://datatracker.ietf.org/doc/rfc6447/"},
+    "ng911_use": "Controls presence/location event volume and privacy in SIP."
+  },
+  {
+    "rfc": 6739,
+    "title": "Synchronizing Service Boundaries and <mapping> Elements Based on LoST",
+    "wg": "ECRIT",
+    "facets": ["Routing"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc6739","datatracker": "https://datatracker.ietf.org/doc/rfc6739/"},
+    "ng911_use": "Synchronization of PSAP boundary data between LoST servers."
+  },
+  {
+    "rfc": 6753,
+    "title": "A Location Dereference Protocol Using HELD",
+    "wg": "GEOPRIV",
+    "facets": ["Acquisition", "Conveyance"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc6753","datatracker": "https://datatracker.ietf.org/doc/rfc6753/"},
+    "ng911_use": "By-reference: dereference a location URI to retrieve PIDF-LO."
+  },
+  {
+    "rfc": 6772,
+    "title": "Geolocation Policy: A Document Format for Expressing Privacy Preferences",
+    "wg": "GEOPRIV",
+    "facets": ["Privacy"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc6772","datatracker": "https://datatracker.ietf.org/doc/rfc6772/"},
+    "ng911_use": "Machine-readable privacy policies for location sharing."
+  },
+  {
+    "rfc": 6848,
+    "title": "Specifying Civic Address Extensions in PIDF-LO",
+    "wg": "GEOPRIV",
+    "facets": ["Representation"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc6848","datatracker": "https://datatracker.ietf.org/doc/rfc6848/"},
+    "ng911_use": "Additional civic address element definitions."
+  },
+  {
+    "rfc": 6881,
+    "title": "Best Current Practice for Communications Services in Support of Emergency Calling (BCP 181)",
+    "wg": "ECRIT",
+    "facets": ["Framework"],
+    "priority": "core",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc6881","datatracker": "https://datatracker.ietf.org/doc/rfc6881/"},
+    "ng911_use": "Operational best practices for emergency calling deployments."
+  },
+  {
+    "rfc": 6915,
+    "title": "Flow Identity Extension for HELD",
+    "wg": "GEOPRIV",
+    "facets": ["Acquisition"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc6915","datatracker": "https://datatracker.ietf.org/doc/rfc6915/"},
+    "ng911_use": "Disambiguates device flows when retrieving location via HELD."
+  },
+  {
+    "rfc": 7035,
+    "title": "Relative Location Representation",
+    "wg": "GEOPRIV",
+    "facets": ["Representation"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc7035","datatracker": "https://datatracker.ietf.org/doc/rfc7035/"},
+    "ng911_use": "Represents location relative to a reference (e.g., floor, room)."
+  },
+  {
+    "rfc": 7090,
+    "title": "Public Safety Answering Point (PSAP) Callback",
+    "wg": "ECRIT",
+    "facets": ["Framework", "Conveyance"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc7090","datatracker": "https://datatracker.ietf.org/doc/rfc7090/"},
+    "ng911_use": "Specifies treatment of callbacks after an emergency call."
+  },
+  {
+    "rfc": 7105,
+    "title": "Using Device-Provided Location-Related Measurements in LCPs",
+    "wg": "GEOPRIV",
+    "facets": ["Acquisition"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc7105","datatracker": "https://datatracker.ietf.org/doc/rfc7105/"},
+    "ng911_use": "Allows device sensor measurements to assist LIS in computing location."
+  },
+  {
+    "rfc": 7163,
+    "title": "URN for Country-Specific Emergency Services",
+    "wg": "ECRIT",
+    "facets": ["Routing"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc7163","datatracker": "https://datatracker.ietf.org/doc/rfc7163/"},
+    "ng911_use": "Extends service URN namespace for country-specific services."
+  },
+  {
+    "rfc": 7199,
+    "title": "Location Configuration Extensions for Policy Management",
+    "wg": "GEOPRIV",
+    "facets": ["Privacy", "Acquisition"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc7199","datatracker": "https://datatracker.ietf.org/doc/rfc7199/"},
+    "ng911_use": "Policy-based controls on how location is obtained and used."
+  },
+  {
+    "rfc": 7378,
+    "title": "Trustworthy Location",
+    "wg": "ECRIT",
+    "facets": ["Privacy", "Framework"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc7378","datatracker": "https://datatracker.ietf.org/doc/rfc7378/"},
+    "ng911_use": "Guidance on assuring integrity and provenance of location."
+  },
+  {
+    "rfc": 7406,
+    "title": "Extensions for Unauthenticated and Unauthorized Devices",
+    "wg": "ECRIT",
+    "facets": ["Framework"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc7406","datatracker": "https://datatracker.ietf.org/doc/rfc7406/"},
+    "ng911_use": "Policy/treatment for emergency calls from devices without credentials."
+  },
+  {
+    "rfc": 7459,
+    "title": "Representation of Uncertainty and Confidence in PIDF-LO",
+    "wg": "GEOPRIV",
+    "facets": ["Representation"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc7459","datatracker": "https://datatracker.ietf.org/doc/rfc7459/"},
+    "ng911_use": "Standard way to encode uncertainty/confidence for locations."
+  },
+  {
+    "rfc": 7840,
+    "title": "A Routing Request Extension for HELD",
+    "wg": "ECRIT",
+    "facets": ["Routing", "Acquisition"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc7840","datatracker": "https://datatracker.ietf.org/doc/rfc7840/"},
+    "ng911_use": "Ask LIS to return LoST-derived routing data along with location."
+  },
+  {
+    "rfc": 7852,
+    "title": "Additional Data Related to an Emergency Call",
+    "wg": "ECRIT",
+    "facets": ["Conveyance"],
+    "priority": "core",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc7852","datatracker": "https://datatracker.ietf.org/doc/rfc7852/"},
+    "ng911_use": "Defines data blocks (by-value/by-reference) to carry extra call info to PSAPs."
+  },
+  {
+    "rfc": 8147,
+    "title": "Next-Generation Pan-European eCall",
+    "wg": "ECRIT",
+    "facets": ["Conveyance", "Framework"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc8147","datatracker": "https://datatracker.ietf.org/doc/rfc8147/"},
+    "ng911_use": "eCall specifics (EU) that inform NG911 implementers of cross-region practice."
+  },
+  {
+    "rfc": 8148,
+    "title": "Next-Generation Vehicle-Initiated Emergency Calls",
+    "wg": "ECRIT",
+    "facets": ["Conveyance"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc8148","datatracker": "https://datatracker.ietf.org/doc/rfc8148/"},
+    "ng911_use": "Vehicle-originated emergency call data and behavior."
+  },
+  {
+    "rfc": 8787,
+    "title": "Location Source Parameter for the SIP Geolocation Header Field",
+    "wg": "SIPCORE",
+    "facets": ["Conveyance"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc8787","datatracker": "https://datatracker.ietf.org/doc/rfc8787/"},
+    "ng911_use": "Adds 'loc-src' parameter to identify who injected location into SIP Geolocation."
+  },
+  {
+    "rfc": 8876,
+    "title": "Non-Interactive Emergency Calls",
+    "wg": "ECRIT",
+    "facets": ["Conveyance"],
+    "priority": "core",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc8876","datatracker": "https://datatracker.ietf.org/doc/rfc8876/"},
+    "ng911_use": "Allows emergency data-only calls (e.g., sensors) without a media session."
+  },
+  {
+    "rfc": 8917,
+    "title": "The LoST-Validation S-NAPTR Application Service Tag",
+    "wg": "ECRIT",
+    "facets": ["Routing"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc8917","datatracker": "https://datatracker.ietf.org/doc/rfc8917/"},
+    "ng911_use": "DNS S-NAPTR tag to discover LoST servers that perform location validation."
+  },
+  {
+    "rfc": 9036,
+    "title": "Changing the LoST Location Profiles Registry Policy",
+    "wg": "ECRIT",
+    "facets": ["Routing", "Framework"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc9036","datatracker": "https://datatracker.ietf.org/doc/rfc9036/"},
+    "ng911_use": "Enables SDOs like NENA to register LoST profiles (Specification Required)."
+  },
+  {
+    "rfc": 5582,
+    "title": "Location-to-URL Mapping Architecture and Framework",
+    "wg": "ECRIT",
+    "facets": ["Framework"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc5582","datatracker": "https://datatracker.ietf.org/doc/rfc5582/"},
+    "ng911_use": "Architecture for mapping location to service and URIs; complements LoST."
+  },
+  {
+    "rfc": 5962,
+    "title": "Dynamic Extensions to PIDF-LO",
+    "wg": "GEOPRIV",
+    "facets": ["Representation"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc5962","datatracker": "https://datatracker.ietf.org/doc/rfc5962/"},
+    "ng911_use": "Adds dynamic elements to PIDF-LO (e.g., movement)."
+  },
+  {
+    "rfc": 6281,
+    "title": "LoST: An Extension for Finding Geographically Relevant Speakers of a Language",
+    "wg": "ECRIT",
+    "facets": ["Routing"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc6281","datatracker": "https://datatracker.ietf.org/doc/rfc6281/"},
+    "ng911_use": "Language-specific service selection (edge case for multilingual PSAPs)."
+  },
+  {
+    "rfc": 8559,
+    "title": "RADIUS Attributes for Carrying Location Information (Updates RFC 5580)",
+    "wg": "RADEXT",
+    "facets": ["Conveyance"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc8559","datatracker": "https://datatracker.ietf.org/doc/rfc8559/"},
+    "ng911_use": "Extends AAA transport of location used by access providers."
+  },
+  {
+    "rfc": 7216,
+    "title": "LIS Discovery Using IP Addresses and Reverse DNS",
+    "wg": "GEOPRIV",
+    "facets": ["Acquisition"],
+    "priority": "supporting",
+    "urls": {"rfc_editor": "https://www.rfc-editor.org/info/rfc7216","datatracker": "https://datatracker.ietf.org/doc/rfc7216/"},
+    "ng911_use": "Alternative LIS discovery when DHCP-based methods are unavailable."
+  }
+]
