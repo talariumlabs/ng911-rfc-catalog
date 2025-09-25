@@ -17,7 +17,7 @@ for row in seed:
     facets = row.get("facets", [])
     meta = derived.get(r, {})
     status = meta.get("status", "")
-    year = (meta.get("published") or "")[:4]
+    year = (meta.get("published") or "")
     for f in facets:
         groups[f].append((r, title, status, year))
 

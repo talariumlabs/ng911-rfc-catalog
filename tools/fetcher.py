@@ -19,9 +19,11 @@ def _merge(seed_row: dict, rfce: dict, dt: dict, rel: dict) -> dict:
     status = (dt.get("status") or rfce.get("status") or "INFO")
     stream = dt.get("stream") or "IETF"
     published = (rfce.get("published") or dt.get("published") or "")
+    title = dt.get("title") or rfce.get("title")# or seed_row.get("title","")
     abstract = (dt.get("abstract") or rfce.get("abstract") or "").strip()
     base = {
         "rfc": rfc,
+        "title": title,
         "status": status,
         "stream": stream,
         "published": published,
