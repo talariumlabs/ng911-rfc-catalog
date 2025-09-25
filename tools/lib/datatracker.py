@@ -1,6 +1,7 @@
 # tools/lib/datatracker.py
 from typing import Dict, Any, List
 from tools.lib.http import get_json
+from tools.lib.log import info
 
 def urls_for_rfc(rfc: int) -> Dict[str, str]:
     n = str(rfc)
@@ -19,7 +20,7 @@ def load_dt_doc(rfc: int) -> Dict[str, Any]:
     j = get_json(urls_for_rfc(rfc)["datatracker_api"])
     title = j.get("title") or ""
     abstract = (j.get("abstract") or "").strip()
-    stream = (j.get("stream") or {}).get("name") or "IETF"
+    #stream = (j.get("stream") or {}).get("name") or "IETF"
     time = j.get("time") or ""
     published = (time[:10] if time else "")
     # Normalize state e.g., "Proposed Standard" → "PS"
@@ -30,7 +31,8 @@ def load_dt_doc(rfc: int) -> Dict[str, Any]:
               "BCP" if "BCP" in state else
               "INFO" if "INFO" in state or "INFORMATIONAL" in state else
               "EXP" if "EXPERIMENTAL" in state else "INFO")
-    return {"title": title, "abstract": abstract, "stream": stream, "published": published, "status": status}
+    #return {"title": title, "abstract": abstract, "stream": stream, "published": published, "status": status}
+    return {"title": title, "abstract": abstract, "published": published, "status": status}
 
 def load_dt_relationships(rfc: int) -> Dict[str, List[int]]:
     j = get_json(urls_for_rfc(rfc)["relationships"])
