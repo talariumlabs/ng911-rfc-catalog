@@ -1,37 +1,82 @@
+# tools/fetcher.py
 from __future__ import annotations
-import json, os
+import json
 from pathlib import Path
 from tools.lib.log import info
-from tools.lib.datatracker import urls_for_rfc
+from tools.lib.rfceditor import load_rfc_meta
+from tools.lib.datatracker import load_dt_doc, load_dt_relationships, urls_for_rfc
 
 DATA = Path("data/seed-index.json")
 OUT = Path("derived")
 
+def _read_seed() -> list[dict]:
+    return json.loads(DATA.read_text(encoding="utf-8"))
+
+def _merge(seed_row: dict, rfce: dict, dt: dict, rel: dict) -> dict:
+    rfc = int(seed_row["rfc"])
+    urls = urls_for_rfc(rfc)
+    # Prefer Datatracker for stream/status/abstract; RFC Editor for published (fallbacks both ways)
+    status = (dt.get("status") or rfce.get("status") or "INFO")
+    stream = dt.get("stream") or "IETF"
+    published = (rfce.get("published") or dt.get("published") or "")
+    abstract = (dt.get("abstract") or rfce.get("abstract") or "").strip()
+    base = {
+        "rfc": rfc,
+        "status": status,
+        "stream": stream,
+        "published": published,
+        "obsoletes": rel.get("obsoletes") or rfce.get("obsoletes", []),
+        "updated_by": rel.get("updated_by") or rfce.get("updated_by", []),
+        "obsoleted_by": rel.get("obsoleted_by") or rfce.get("obsoleted_by", []),
+        "abstract": abstract,
+        "sections_used": [],
+        "artifacts": {
+            "mime_types": [], "sip_headers": [], "xml_elems": [],
+            "urns": [], "dhcp_options": [], "dns_labels": []
+        },
+        "iana_registries": [],
+        "references": {"normative": [], "informative": []},
+        "summary": {
+            "problem": "", "mechanism": "", "artifacts": [],
+            "ng911_use": seed_row.get("ng911_use", ""), "gotchas": []
+        },
+        "provenance": {
+            "source_urls": [urls["rfc_editor"], urls["datatracker"]],
+            "model": "", "prompt_version": "", "input_hash": ""
+        },
+        "validation": {"schema_ok": True, "guardrails": {
+            "required_terms_present": [], "unknown_artifacts": [], "links_ok": True
+        }},
+        "last_checked": ""
+    }
+    return base
+
+def _write_if_changed(path: Path, data: dict) -> None:
+    old = path.read_text(encoding="utf-8") if path.exists() else ""
+    new = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+    if new != old:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(new, encoding="utf-8")
+        info(f"updated → {path}")
+    else:
+        info(f"no change → {path.name}")
+
 def refresh_all() -> None:
-    seed = json.loads(Path(DATA).read_text(encoding="utf-8"))
-    OUT.mkdir(parents=True, exist_ok=True)
+    seed = _read_seed()
     for row in seed:
         rfc = int(row["rfc"])
-        dest = OUT / f"rfc{rfc}.json"
-        if dest.exists():  # idempotent: don’t clobber manual edits yet
-            info(f"derived exists → RFC {rfc}")
-            continue
-        info(f"seed→derived bootstrap → RFC {rfc}")
-        u = urls_for_rfc(rfc)
-        data = {
-            "rfc": rfc, "status": "INFO", "stream": "IETF", "published": "1970-01-01",
-            "obsoletes": [], "updated_by": [], "obsoleted_by": [],
-            "abstract": "", "sections_used": [], "artifacts": {
-                "mime_types": [], "sip_headers": [], "xml_elems": [],
-                "urns": [], "dhcp_options": [], "dns_labels": []
-            },
-            "iana_registries": [], "references": {"normative": [], "informative": []},
-            "summary": {"problem": "", "mechanism": "", "artifacts": [],
-                        "ng911_use": row.get("ng911_use",""), "gotchas": []},
-            "provenance": {"source_urls": [u["rfc_editor"], u["datatracker"]],
-                           "model": "", "prompt_version": "", "input_hash": ""},
-            "validation": {"schema_ok": True, "guardrails": {
-                "required_terms_present": [], "unknown_artifacts": [], "links_ok": True}},
-            "last_checked": ""
-        }
-        dest.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        info(f"fetching RFC {rfc}")
+        try:
+            rfce = load_rfc_meta(rfc)
+        except Exception as e:
+            info(f"RFC Editor JSON failed for {rfc}: {e}"); rfce = {}
+        try:
+            dt = load_dt_doc(rfc)
+        except Exception as e:
+            info(f"Datatracker doc failed for {rfc}: {e}"); dt = {}
+        try:
+            rel = load_dt_relationships(rfc)
+        except Exception as e:
+            info(f"Datatracker relationships failed for {rfc}: {e}"); rel = {}
+        data = _merge(row, rfce, dt, rel)
+        _write_if_changed(OUT / f"rfc{rfc}.json", data)
