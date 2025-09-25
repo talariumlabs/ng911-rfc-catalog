@@ -1,0 +1,58 @@
+# Github Actions (commit these later)
+.github/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Build artifacts & packaging
+build/
+dist/
+.eggs/
+*.egg-info/
+
+# MkDocs build output
+site/
+
+# Caches & tooling
+.cache/
+.cache/http/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Coverage reports
+.coverage
+.coverage.*
+htmlcov/
+
+# Editors & OS cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Env & local secrets
+.env
+.env.*
+.envrc
+!.env.example
+
+# Optional: JS deps if someone experiments locally (not used in this project)
+node_modules/
+
+# Temporary files
+*.tmp
+*.temp
+tmp/
+

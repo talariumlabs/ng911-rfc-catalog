@@ -1,0 +1,18 @@
+site_name: NG911 RFC Catalog
+theme:
+  name: material
+  features: [navigation.sections, content.code.copy]
+plugins:
+  - search
+  - macros
+  - gen-files:
+      scripts:
+        - docs_gen/build_rfcpage.py
+        - docs_gen/build_catalog.py
+        - docs_gen/build_nav.py
+  - literate-nav:
+      nav_file: SUMMARY.md
+extra_css:
+  - assets/styles.css
+extra_javascript:
+  - assets/catalog.js
