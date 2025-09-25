@@ -1,6 +1,6 @@
 site_name: NG911 RFC Catalog
 theme:
-  name: material
+  name: dracula
   features: [navigation.sections, content.code.copy]
 plugins:
   - search
