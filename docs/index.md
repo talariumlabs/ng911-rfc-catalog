@@ -1,18 +1,10 @@
 # NG911 RFC Catalog
 
-This site organizes Internet standards that matter for Next Generation 9‑1‑1 (NG911). You’ll find each RFC summarized with: what problem it solves, how it works on the wire, where it sits in an NG911 call flow, and the concrete artifacts it defines (e.g., SIP headers, MIME types, URNs, DHCP options, XML elements).
+This site organizes Internet standards that matter for Next Generation 9‑1‑1 (NG911). This collection is manually curated and non-exhaustive (if you think an RFC should be included, please file an Issue on [Github](https://github.com/talariumlabs/ng911-rfc-catalog). Each RFC included has summary information that was generated automatically by ChatGPT.
 
-## How to use this catalog
+## Scope and categories
 
-1. Use the search box to find an RFC by number or title.
-2. Browse generated pages under **RFCs** (e.g., [RFC 6442](rfc/6442/)).
-3. On each RFC page, look for **Artifacts** and **NG911 use** for quick implementation guidance.
-
-> Pages are generated at build time from JSON in `derived/`. If a page looks sparse, run `rfcsite derive` and rebuild.
-
-## Scope and facets
-
-We focus on emergency‑calling and emergency‑routing standards, not generic SIP. Facets used throughout the site:
+We focus on emergency‑calling and emergency‑routing standards, not generic SIP or other standards widely used for non-9-1-1 purposes. The (somewhat arbitrary) set of categories used throughout the site is as follows:
 
 - **Representation** — PIDF‑LO / civic / geodetic formats.
 - **Acquisition** — device ↔ LIS protocols (HELD, discovery).
@@ -21,6 +13,8 @@ We focus on emergency‑calling and emergency‑routing standards, not generic S
 - **Framework** — ECRIT framework / BCP documentation.
 - **Privacy** — GEOPRIV privacy architecture.
 
+An RFC may belong to one or more categories.
+
 ## Data provenance
 
-All facts come from the IETF Datatracker, the RFC Editor, and IANA protocol registries. We summarize and link back to the canonical sources.
+All metadata come from the IETF Datatracker, the RFC Editor, and IANA protocol registries. We summarize and link back to the canonical sources. Those upstream sources are where you should look for authoritative information.
