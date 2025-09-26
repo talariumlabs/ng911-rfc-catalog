@@ -1,0 +1,21 @@
+{
+  "rfc": 5606,
+  "title": "Implications of 'retransmission-allowed' for SIP Location Conveyance",
+  "abstract": "This document explores an ambiguity in the interpretation of the <retransmission-allowed> element of the Presence Information Data Format for Location Objects (PIDF-LO) in cases where PIDF-LO is conveyed by the Session Initiation Protocol (SIP). It provides recommendations for how the SIP location conveyance mechanism should adapt to this ambiguity.\n\n Documents standardizing the SIP location conveyance mechanisms will be Standards-Track documents processed according to the usual SIP process. This document is intended primarily to provide the SIP working group with a statement of the consensus of the GEOPRIV working group on this topic. It secondarily provides tutorial information on the problem space for the general reader. This memo provides information for the Internet community.",
+  "status": "Informational",
+  "stream": "IETF",
+  "published": "August 2009",
+  "obsoletes": [],
+  "updated_by": [],
+  "obsoleted_by": [],
+  "summary": "Privacy control for onward sharing of location embedded in SIP.",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc5606",
+      "https://datatracker.ietf.org/doc/rfc5606/"
+    ]
+  },
+  "raw_text_tokens": 6152,
+  "raw_text_chars": 27960,
+  "token_encoding": "cl100k_base"
+}

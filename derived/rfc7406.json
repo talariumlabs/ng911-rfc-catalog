@@ -1,0 +1,21 @@
+{
+  "rfc": 7406,
+  "title": "Extensions to the Emergency Services Architecture for Dealing With Unauthenticated and Unauthorized Devices",
+  "abstract": "This document provides a problem statement, introduces terminology, and describes an extension for the base IETF emergency services architecture to address cases where an emergency caller is not authenticated, has no identifiable service provider, or has no remaining credit with which to pay for access to the network.",
+  "status": "Informational",
+  "stream": "IETF",
+  "published": "December 2014",
+  "obsoletes": [],
+  "updated_by": [],
+  "obsoleted_by": [],
+  "summary": "Policy/treatment for emergency calls from devices without credentials.",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc7406",
+      "https://datatracker.ietf.org/doc/rfc7406/"
+    ]
+  },
+  "raw_text_tokens": 11773,
+  "raw_text_chars": 52779,
+  "token_encoding": "cl100k_base"
+}

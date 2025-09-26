@@ -1,0 +1,21 @@
+{
+  "rfc": 6753,
+  "title": "A Location Dereference Protocol Using HTTP-Enabled Location Delivery (HELD)",
+  "abstract": "This document describes how to use the Hypertext Transfer Protocol (HTTP) over Transport Layer Security (TLS) as a dereference protocol to resolve a reference to a Presence Information Data Format Location Object (PIDF-LO).  This document assumes that a Location Recipient possesses a URI that can be used in conjunction with the HTTP-Enabled Location Delivery (HELD) protocol to request the location of the Target.",
+  "status": "Proposed Standard",
+  "stream": "IETF",
+  "published": "October 2012",
+  "obsoletes": [],
+  "updated_by": [],
+  "obsoleted_by": [],
+  "summary": "By-reference: dereference a location URI to retrieve PIDF-LO.",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc6753",
+      "https://datatracker.ietf.org/doc/rfc6753/"
+    ]
+  },
+  "raw_text_tokens": 11464,
+  "raw_text_chars": 49866,
+  "token_encoding": "cl100k_base"
+}

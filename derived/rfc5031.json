@@ -1,0 +1,23 @@
+{
+  "rfc": 5031,
+  "title": "A Uniform Resource Name (URN) for Emergency and Other Well-Known Services",
+  "abstract": "The content of many communication services depends on the context, such as the user's location.  We describe a 'service' URN that allows well-known context-dependent services that can be resolved in a distributed manner to be identified.  Examples include emergency services, directory assistance, and call-before-you-dig hot lines.",
+  "status": "Proposed Standard",
+  "stream": "IETF",
+  "published": "January 2008",
+  "obsoletes": [],
+  "updated_by": [
+    7163
+  ],
+  "obsoleted_by": [],
+  "summary": "Defines service URNs (e.g., urn:service:sos) used for emergency call routing.",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc5031",
+      "https://datatracker.ietf.org/doc/rfc5031/"
+    ]
+  },
+  "raw_text_tokens": 7602,
+  "raw_text_chars": 32960,
+  "token_encoding": "cl100k_base"
+}

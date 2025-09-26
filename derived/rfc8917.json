@@ -1,0 +1,21 @@
+{
+  "rfc": 8917,
+  "title": "The LoST-Validation Straightforward-Naming Authority PoinTeR (S-NAPTR) Application Service Tag",
+  "abstract": "This document adds the 'LoST-Validation' service tag to the Straightforward-Naming Authority PoinTeR (S-NAPTR) Application Service Tag IANA registry.  This tag can appear in a Naming Authority Pointer (NAPTR) Domain Name System (DNS) record to assist clients of the Location-to-Service Translation (LoST) Protocol in identifying LoST servers designated for location validation.  This tag and the information about its use update RFC 5222, which enables the explicit discovery of a server that supports location validation.",
+  "status": "Proposed Standard",
+  "stream": "IETF",
+  "published": "October 2020",
+  "obsoletes": [],
+  "updated_by": [],
+  "obsoleted_by": [],
+  "summary": "DNS S-NAPTR tag to discover LoST servers that perform location validation.",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc8917",
+      "https://datatracker.ietf.org/doc/rfc8917/"
+    ]
+  },
+  "raw_text_tokens": 3916,
+  "raw_text_chars": 16329,
+  "token_encoding": "cl100k_base"
+}

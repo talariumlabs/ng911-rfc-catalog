@@ -1,0 +1,6 @@
+{
+  "summary_tagline": "Changes policy of the Location-to-Service Translation (**LoST**) Location Profiles registry to Specification Required to allow other standards bodies to register profiles",
+  "problems": "The **LoST** (Location-to-Service Translation) protocol uses location profiles, but the LoST Location Profiles registry required a Standards Track **RFC** (Request for Comments) for any new values (§1). This prevented **SDOs** (Standards Development Organizations) such as **NENA** (National Emergency Number Association) from adding needed profiles, limiting non-**IETF** (Internet Engineering Task Force) extensions (§1).",
+  "contributions": "Changes the registry policy for the Location-to-Service Translation (**LoST**) Location Profiles from Standards Action to Specification Required, enabling **SDOs** (Standards Development Organizations) beyond the **IETF** (Internet Engineering Task Force) to register new values (§2, §4). Designates an Expert Reviewer per **RFC** (Request for Comments) 8126 and specifies review checks: the value is specified by an appropriate SDO, has a clear need with no existing profile meeting it, and is unambiguous and interoperable (§4). Adds this document as a reference for the registry (§4).",
+  "ng911_stage": "Routing"
+}

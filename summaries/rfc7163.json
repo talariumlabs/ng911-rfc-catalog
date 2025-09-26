@@ -1,0 +1,6 @@
+{
+  "summary_tagline": "Updates **RFC** (Request for Comments) 5031 to allow `sos` service **URN** (Uniform Resource Name) registrations for country-specific emergency services (§3.2)",
+  "problems": "Earlier guidance in **RFC** (Request for Comments) 5031 approved `sos` sub-services only when 'offered widely and in different countries', preventing single-country registrations (§1). Some existing emergency services initially operate in only one country, so they could not be registered (§1).",
+  "contributions": "Replaces the 2nd paragraph of **RFC** (Request for Comments) 5031 §4.2 with updated expert-review text (§3.1–§3.2). Permits registration of `sos` service **URN** (Uniform Resource Name) sub-services that are used in at least one country, are for emergency purposes, do not duplicate existing `sos` services, and are described broadly to encourage reuse (§3.2). Clarifies that the designated expert is named by the **ECRIT** (Emergency Context Resolution with Internet Technologies) working group, its successor, or the **IESG** (Internet Engineering Steering Group) (§3.2). Instructs **IANA** (Internet Assigned Numbers Authority) to update the reference for the `'\u007bsos\u007d Sub-Services'` registry to this RFC (§4).",
+  "ng911_stage": ""
+}

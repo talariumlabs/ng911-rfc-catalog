@@ -1,0 +1,21 @@
+{
+  "rfc": 6197,
+  "title": "Location-to-Service Translation (LoST) Service List Boundary Extension",
+  "abstract": "Location-to-Service Translation (LoST) maps service identifiers and location information to service contact URIs.  If a LoST client wants to discover available services for a particular location, it will perform a <listServicesByLocation> query to the LoST server.  However, the LoST server, in its response, does not provide context information; that is, it does not provide any additional information about the geographical region within which the returned list of services is considered valid.  Therefore, this document defines a Service List Boundary that returns a local context along with the list of services returned, in order to assist the client in not missing a change in available services when moving.  This document defines an Experimental Protocol for the Internet community.",
+  "status": "Experimental",
+  "stream": "IETF",
+  "published": "April 2011",
+  "obsoletes": [],
+  "updated_by": [],
+  "obsoleted_by": [],
+  "summary": "Service list boundary metadata for LoST.",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc6197",
+      "https://datatracker.ietf.org/doc/rfc6197/"
+    ]
+  },
+  "raw_text_tokens": 6221,
+  "raw_text_chars": 27562,
+  "token_encoding": "cl100k_base"
+}

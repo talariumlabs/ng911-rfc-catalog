@@ -1,0 +1,21 @@
+{
+  "rfc": 7090,
+  "title": "Public Safety Answering Point (PSAP) Callback",
+  "abstract": "After an emergency call is completed (terminated either prematurely by the emergency caller or normally by the call taker), the call taker may feel the need for further communication. For example, the call may have been dropped by accident without the call taker having sufficient information about the current state of an accident victim. A call taker may trigger a callback to the emergency caller using the contact information provided with the initial emergency call. This callback could, under certain circumstances, be treated like any other call and, as a consequence, it may get blocked by authorization policies or may get forwarded to an answering machine.\n\n The IETF emergency services architecture specification already offers a solution approach for allowing Public Safety Answering Point (PSAP) callbacks to bypass authorization policies in order to reach the caller without unnecessary delays. Unfortunately, the specified mechanism only supports limited scenarios. This document discusses shortcomings of the current mechanisms and illustrates additional scenarios where better-than-normal call treatment behavior would be desirable. We describe a solution based on a new header field value for the SIP Priority header field, called \"psap-callback\", to mark PSAP callbacks.",
+  "status": "Proposed Standard",
+  "stream": "IETF",
+  "published": "April 2014",
+  "obsoletes": [],
+  "updated_by": [],
+  "obsoleted_by": [],
+  "summary": "Specifies treatment of callbacks after an emergency call.",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc7090",
+      "https://datatracker.ietf.org/doc/rfc7090/"
+    ]
+  },
+  "raw_text_tokens": 7989,
+  "raw_text_chars": 37445,
+  "token_encoding": "cl100k_base"
+}

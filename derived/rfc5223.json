@@ -1,0 +1,21 @@
+{
+  "rfc": 5223,
+  "title": "Discovering Location-to-Service Translation (LoST) Servers Using the Dynamic Host Configuration Protocol (DHCP)",
+  "abstract": "The Location-to-Service Translation (LoST) Protocol describes an XML- based protocol for mapping service identifiers and geospatial or civic location information to service contact Uniform Resource Locators (URLs). LoST servers can be located anywhere, but a placement closer to the end host, e.g., in the access network, is desirable. In disaster situations with intermittent network connectivity, such a LoST server placement provides benefits regarding the resiliency of emergency service communication.\n\n This document describes how a LoST client can discover a LoST server using the Dynamic Host Configuration Protocol (DHCP).",
+  "status": "Proposed Standard",
+  "stream": "IETF",
+  "published": "August 2008",
+  "obsoletes": [],
+  "updated_by": [],
+  "obsoleted_by": [],
+  "summary": "Client discovery of LoST servers via DHCP.",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc5223",
+      "https://datatracker.ietf.org/doc/rfc5223/"
+    ]
+  },
+  "raw_text_tokens": 3908,
+  "raw_text_chars": 14936,
+  "token_encoding": "cl100k_base"
+}

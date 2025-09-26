@@ -1,0 +1,21 @@
+{
+  "rfc": 7105,
+  "title": "Using Device-Provided Location-Related Measurements in Location Configuration Protocols",
+  "abstract": "This document describes a protocol for a Device to provide location-related measurement data to a Location Information Server (LIS) within a request for location information.  Location-related measurement information provides observations concerning properties related to the position of a Device; this information could be data about network attachment or about the physical environment.  A LIS is able to use the location-related measurement data to improve the accuracy of the location estimate it provides to the Device.  A basic set of location-related measurements are defined, including common modes of network attachment as well as assisted Global Navigation Satellite System (GNSS) parameters.",
+  "status": "Proposed Standard",
+  "stream": "IETF",
+  "published": "January 2014",
+  "obsoletes": [],
+  "updated_by": [],
+  "obsoleted_by": [],
+  "summary": "Allows device sensor measurements to assist LIS in computing location.",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc7105",
+      "https://datatracker.ietf.org/doc/rfc7105/"
+    ]
+  },
+  "raw_text_tokens": 36824,
+  "raw_text_chars": 155084,
+  "token_encoding": "cl100k_base"
+}

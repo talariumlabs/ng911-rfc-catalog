@@ -1,0 +1,21 @@
+{
+  "rfc": 6447,
+  "title": "Filtering Location Notifications in the Session Initiation Protocol (SIP)",
+  "abstract": "This document describes filters that limit asynchronous location notifications to compelling events.  These filters are designed as an extension to RFC 4661, an XML-based format for event notification filtering, and based on RFC 3856, the SIP presence event package.  The resulting location information is conveyed in existing location formats wrapped in the Presence Information Data Format Location Object (PIDF-LO).",
+  "status": "Proposed Standard",
+  "stream": "IETF",
+  "published": "January 2012",
+  "obsoletes": [],
+  "updated_by": [],
+  "obsoleted_by": [],
+  "summary": "Controls presence/location event volume and privacy in SIP.",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc6447",
+      "https://datatracker.ietf.org/doc/rfc6447/"
+    ]
+  },
+  "raw_text_tokens": 8870,
+  "raw_text_chars": 36577,
+  "token_encoding": "cl100k_base"
+}

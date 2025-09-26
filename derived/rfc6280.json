@@ -1,0 +1,21 @@
+{
+  "rfc": 6280,
+  "title": "An Architecture for Location and Location Privacy in Internet Applications",
+  "abstract": "Location-based services (such as navigation applications, emergency services, and management of equipment in the field) need geographic location information about Internet hosts, their users, and other related entities.  These applications need to securely gather and transfer location information for location services, and at the same time protect the privacy of the individuals involved.  This document describes an architecture for privacy-preserving location-based services in the Internet, focusing on authorization, security, and privacy requirements for the data formats and protocols used by these services.  This memo documents an Internet Best Current Practice.",
+  "status": "Best Current Practice",
+  "stream": "IETF",
+  "published": "July 2011",
+  "obsoletes": [],
+  "updated_by": [],
+  "obsoleted_by": [],
+  "summary": "Privacy architecture guiding storage/use/sharing of location.",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc6280",
+      "https://datatracker.ietf.org/doc/rfc6280/"
+    ]
+  },
+  "raw_text_tokens": 21485,
+  "raw_text_chars": 99801,
+  "token_encoding": "cl100k_base"
+}

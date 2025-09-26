@@ -1,0 +1,25 @@
+{
+  "rfc": 5222,
+  "title": "LoST: A Location-to-Service Translation Protocol",
+  "abstract": "This document describes an XML-based protocol for mapping service identifiers and geodetic or civic location information to service contact URIs.  In particular, it can be used to determine the location-appropriate Public Safety Answering Point (PSAP) for emergency services.",
+  "status": "Proposed Standard",
+  "stream": "IETF",
+  "published": "August 2008",
+  "obsoletes": [],
+  "updated_by": [
+    6848,
+    8917,
+    9036
+  ],
+  "obsoleted_by": [],
+  "summary": "Maps caller location + service URN to PSAP URIs (routing).",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc5222",
+      "https://datatracker.ietf.org/doc/rfc5222/"
+    ]
+  },
+  "raw_text_tokens": 28692,
+  "raw_text_chars": 123252,
+  "token_encoding": "cl100k_base"
+}

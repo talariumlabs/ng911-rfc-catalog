@@ -1,0 +1,21 @@
+{
+  "rfc": 5986,
+  "title": "Discovering the Local Location Information Server (LIS)",
+  "abstract": "Discovery of the correct Location Information Server (LIS) in the local access network is necessary for Devices that wish to acquire location information from the network.  A method is described for the discovery of a LIS in the access network serving a Device.  Dynamic Host Configuration Protocol (DHCP) options for IP versions 4 and 6 are defined that specify a domain name.  This domain name is then used as input to a URI-enabled NAPTR (U-NAPTR) resolution process.",
+  "status": "Proposed Standard",
+  "stream": "IETF",
+  "published": "September 2010",
+  "obsoletes": [],
+  "updated_by": [],
+  "obsoleted_by": [],
+  "summary": "Endpoint discovery of LIS via DNS mechanisms.",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc5986",
+      "https://datatracker.ietf.org/doc/rfc5986/"
+    ]
+  },
+  "raw_text_tokens": 8326,
+  "raw_text_chars": 34450,
+  "token_encoding": "cl100k_base"
+}

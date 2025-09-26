@@ -1,0 +1,21 @@
+{
+  "rfc": 5687,
+  "title": "GEOPRIV Layer 7 Location Configuration Protocol: Problem Statement and Requirements",
+  "abstract": "This document provides a problem statement, lists requirements, and captures design aspects for a GEOPRIV Layer 7 (L7) Location Configuration Protocol (LCP).  This protocol aims to allow an end host to obtain location information, by value or by reference, from a Location Information Server (LIS) that is located in the access network.  The obtained location information can then be used for a variety of different protocols and purposes.  For example, it can be used as input to the Location-to-Service Translation (LoST) Protocol or to convey location within the Session Initiation Protocol (SIP) to other entities.  This document is not an Internet Standards Track specification; it is published for informational purposes.",
+  "status": "Informational",
+  "stream": "IETF",
+  "published": "March 2010",
+  "obsoletes": [],
+  "updated_by": [],
+  "obsoleted_by": [],
+  "summary": "Requirements that led to HELD (endpoint ↔ LIS).",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc5687",
+      "https://datatracker.ietf.org/doc/rfc5687/"
+    ]
+  },
+  "raw_text_tokens": 9513,
+  "raw_text_chars": 40880,
+  "token_encoding": "cl100k_base"
+}

@@ -1,0 +1,21 @@
+{
+  "rfc": 5582,
+  "title": "Location-to-URL Mapping Architecture and Framework",
+  "abstract": "This document describes an architecture for a global, scalable, resilient, and administratively distributed system for mapping geographic location information to URLs, using the Location-to-Service Translation (LoST) protocol.  The architecture generalizes well-known approaches found in hierarchical lookup systems such as DNS.  This memo provides information for the Internet community.",
+  "status": "Informational",
+  "stream": "IETF",
+  "published": "September 2009",
+  "obsoletes": [],
+  "updated_by": [],
+  "obsoleted_by": [],
+  "summary": "Architecture for mapping location to service and URIs; complements LoST.",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc5582",
+      "https://datatracker.ietf.org/doc/rfc5582/"
+    ]
+  },
+  "raw_text_tokens": 9333,
+  "raw_text_chars": 42078,
+  "token_encoding": "cl100k_base"
+}

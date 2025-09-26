@@ -1,0 +1,30 @@
+
+# How it works (mechanics)
+
+Container: PIDF document with presence/entity plus one or more tuples; inside tuple/status is gp:geopriv (§2.1–§2.2).
+Mandatory children of geopriv:
+location-info: holds one or more location elements from imported schemas. All implementations MUST support GML 3.0 feature.xsd; they MAY also support the simple civicLoc schema in this RFC (§2.2.1).
+usage-rules: basic privacy directives (§2.2.2, §2.2.5).
+Optional children:
+method: string token naming how the location was determined (e.g., gps, dhcp), values from an IANA registry (§2.2.3, §6.1).
+provided-by: XML element identifying the organization that supplied the location; content must use an IANA-registered namespace (§2.2.4, §6.2).
+usage-rules fields (names per schema in §2.2.5):
+retransmission-allowed (boolean): default “no” if omitted; controls further sharing (§2.2.2).
+retention-expiry (xs:dateTime): after this, recipients must discard the LO; default is 24 hours after PIDF timestamp or receipt (§2.2.2).
+external-ruleset (URI): pointer to a fuller policy; SHOULD be HTTPS or a CID for a MIME part; such rules should be authenticated/secured (§2.2.2).
+note-well (string): human-readable directives (§2.2.2).
+Carrying and security: PIDF-LO is a MIME body of type application/pidf+xml; security is applied at MIME level with S/MIME (CMS EnvelopedData/SignedData; AES required) (§3, §4).
+Example (coordinates with minimal rules) (§2.3): <presence xmlns="urn:ietf:params:xml:ns:pidf" ...> <tuple id="t1"><status> gp:geopriv gp:location-info gml:location <gml:Point srsName="epsg:4326"> gml:coordinates37:46:30N 122:25:10W</gml:coordinates> </gml:Point> </gml:location> </gp:location-info> gp:usage-rules gp:retransmission-allowedno</gp:retransmission-allowed> gp:retention-expiry2003-06-23T04:57:29Z</gp:retention-expiry> </gp:usage-rules> </gp:geopriv> </status></tuple> </presence>
+The snippet shows the geopriv container, a GML Point, and basic usage rules.
+
+
+
+
+# Document relationships
+
+Updates: None.
+Updated by: RFC 5139 (Revised Civic Location for PIDF-LO), RFC 5491 (PIDF-LO usage clarifications, CRS guidance).
+Obsoletes: None.
+Obsoleted by: None.
+BCP: Not a BCP; Standards Track.
+Related: RFC 3863 (PIDF), RFC 6442 (SIP location conveyance), RFC 5985 (HELD), RFC 5222 (LoST), RFC 4776/3825 (DHCP location options), RFC 6280 (GEOPRIV architecture).

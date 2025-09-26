@@ -1,0 +1,6 @@
+{
+  "summary_tagline": "Defines a service **URN** (Uniform Resource Name) namespace to label emergency and other well-known services (e.g., `urn:service:sos`) for protocol-agnostic identification and resolution (§1, §3)",
+  "problems": "Dial strings for well-known services vary by country and can conflict, making global discovery and routing difficult (§1). Distributed services need stable, protocol-agnostic identifiers so devices and intermediaries can signal intent without exhaustive per-country configurations (§1).",
+  "contributions": "Introduces the `urn:service` namespace with hierarchical, lower-case labels and right-to-left generalization, plus syntax via **ABNF** (Augmented Backus–Naur Form); service identifiers are protocol-agnostic and must be resolved to routable addresses (§3, §1). Establishes an **IANA** (Internet Assigned Numbers Authority) registry and policies for top-level and sub-service labels, and registers initial top-level services `sos` and `counseling` with defined sub-services (§4.1–§4.4). Specifies that generic `urn:service:sos` reaches a **PSAP** (Public Safety Answering Point), with resolution expected via protocols like **LoST** (Location-to-Service Translation) based on location (§4.2, §1).",
+  "ng911_stage": "Routing"
+}

@@ -1,0 +1,21 @@
+{
+  "rfc": 5069,
+  "title": "Security Threats and Requirements for Emergency Call Marking and Mapping",
+  "abstract": "This document reviews the security threats associated with the marking of signalling messages to indicate that they are related to an emergency, and with the process of mapping locations to Universal Resource Identifiers (URIs) that point to Public Safety Answering Points (PSAPs). This mapping occurs as part of the process of routing emergency calls through the IP network.\n\n Based on the identified threats, this document establishes a set of security requirements for the mapping protocol and for the handling of emergency-marked calls. This memo provides information for the Internet community.",
+  "status": "Informational",
+  "stream": "IETF",
+  "published": "January 2008",
+  "obsoletes": [],
+  "updated_by": [],
+  "obsoleted_by": [],
+  "summary": "Threat model and security requirements for emergency call signaling and mapping.",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc5069",
+      "https://datatracker.ietf.org/doc/rfc5069/"
+    ]
+  },
+  "raw_text_tokens": 5880,
+  "raw_text_chars": 26230,
+  "token_encoding": "cl100k_base"
+}

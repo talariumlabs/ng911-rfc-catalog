@@ -1,0 +1,21 @@
+{
+  "rfc": 7163,
+  "title": "URN for Country-Specific Emergency Services",
+  "abstract": "This document updates the registration guidance provided in Section 4.2 of RFC 5031, which allows the registration of service URNs with the 'sos' service type only for emergency services \"that are offered widely and in different countries\".  This document updates those instructions to allow such registrations when, at the time of registration, those services are offered in only one country.",
+  "status": "Proposed Standard",
+  "stream": "IETF",
+  "published": "March 2014",
+  "obsoletes": [],
+  "updated_by": [],
+  "obsoleted_by": [],
+  "summary": "Extends service URN namespace for country-specific services.",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc7163",
+      "https://datatracker.ietf.org/doc/rfc7163/"
+    ]
+  },
+  "raw_text_tokens": 2070,
+  "raw_text_chars": 7884,
+  "token_encoding": "cl100k_base"
+}

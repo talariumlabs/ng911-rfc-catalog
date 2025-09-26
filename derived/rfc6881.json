@@ -1,0 +1,24 @@
+{
+  "rfc": 6881,
+  "title": "Best Current Practice for Communications Services in Support of Emergency Calling",
+  "abstract": "The IETF and other standards organizations have efforts targeted at standardizing various aspects of placing emergency calls on IP networks.  This memo describes best current practice on how devices, networks, and services using IETF protocols should use such standards to make emergency calls.",
+  "status": "Best Current Practice",
+  "stream": "IETF",
+  "published": "March 2013",
+  "obsoletes": [],
+  "updated_by": [
+    7840,
+    7852
+  ],
+  "obsoleted_by": [],
+  "summary": "Operational best practices for emergency calling deployments.",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc6881",
+      "https://datatracker.ietf.org/doc/rfc6881/"
+    ]
+  },
+  "raw_text_tokens": 14737,
+  "raw_text_chars": 63007,
+  "token_encoding": "cl100k_base"
+}

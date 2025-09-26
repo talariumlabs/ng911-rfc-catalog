@@ -1,0 +1,21 @@
+{
+  "rfc": 5012,
+  "title": "Requirements for Emergency Context Resolution with Internet Technologies",
+  "abstract": "This document defines terminology and enumerates requirements for the context resolution of emergency calls placed by the public using voice-over-IP (VoIP) and general Internet multimedia systems, where Internet protocols are used end to end.  This memo provides information for the Internet community.",
+  "status": "Informational",
+  "stream": "IETF",
+  "published": "January 2008",
+  "obsoletes": [],
+  "updated_by": [],
+  "obsoleted_by": [],
+  "summary": "Problem statement and requirements for IP-based emergency calling.",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc5012",
+      "https://datatracker.ietf.org/doc/rfc5012/"
+    ]
+  },
+  "raw_text_tokens": 12097,
+  "raw_text_chars": 54599,
+  "token_encoding": "cl100k_base"
+}

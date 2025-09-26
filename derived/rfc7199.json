@@ -1,0 +1,21 @@
+{
+  "rfc": 7199,
+  "title": "Location Configuration Extensions for Policy Management",
+  "abstract": "Current location configuration protocols are capable of provisioning an Internet host with a location URI that refers to the host's location.  These protocols lack a mechanism for the target host to inspect or set the privacy rules that are applied to the URIs they distribute.  This document extends the current location configuration protocols to provide hosts with a reference to the rules that are applied to a URI so that the host can view or set these rules.",
+  "status": "Proposed Standard",
+  "stream": "IETF",
+  "published": "April 2014",
+  "obsoletes": [],
+  "updated_by": [],
+  "obsoleted_by": [],
+  "summary": "Policy-based controls on how location is obtained and used.",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc7199",
+      "https://datatracker.ietf.org/doc/rfc7199/"
+    ]
+  },
+  "raw_text_tokens": 10152,
+  "raw_text_chars": 41313,
+  "token_encoding": "cl100k_base"
+}

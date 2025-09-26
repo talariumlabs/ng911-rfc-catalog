@@ -1,0 +1,23 @@
+{
+  "rfc": 6225,
+  "title": "Dynamic Host Configuration Protocol Options for Coordinate-Based Location Configuration Information",
+  "abstract": "This document specifies Dynamic Host Configuration Protocol options (both DHCPv4 and DHCPv6) for the coordinate-based geographic location of the client.  The Location Configuration Information (LCI) includes Latitude, Longitude, and Altitude, with resolution or uncertainty indicators for each.  Separate parameters indicate the reference datum for each of these values.  This document obsoletes RFC 3825.",
+  "status": "Proposed Standard",
+  "stream": "IETF",
+  "published": "July 2011",
+  "obsoletes": [
+    3825
+  ],
+  "updated_by": [],
+  "obsoleted_by": [],
+  "summary": "DHCP distribution of geodetic coordinates to endpoints.",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc6225",
+      "https://datatracker.ietf.org/doc/rfc6225/"
+    ]
+  },
+  "raw_text_tokens": 19160,
+  "raw_text_chars": 77001,
+  "token_encoding": "cl100k_base"
+}

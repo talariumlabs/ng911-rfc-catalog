@@ -1,0 +1,21 @@
+{
+  "rfc": 9036,
+  "title": "Changing the Location-to-Service Translation (LoST) Location Profiles Registry Policy",
+  "abstract": "This document changes the policy of the \"Location-to-Service Translation (LoST) Location Profiles\" IANA registry established by RFC 5222 from Standards Action to Specification Required.  This allows standards development organizations (SDOs) other than the IETF to add new values.",
+  "status": "Proposed Standard",
+  "stream": "IETF",
+  "published": "June 2021",
+  "obsoletes": [],
+  "updated_by": [],
+  "obsoleted_by": [],
+  "summary": "Enables SDOs like NENA to register LoST profiles (Specification Required).",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc9036",
+      "https://datatracker.ietf.org/doc/rfc9036/"
+    ]
+  },
+  "raw_text_tokens": 1330,
+  "raw_text_chars": 5572,
+  "token_encoding": "cl100k_base"
+}

@@ -1,0 +1,6 @@
+{
+  "summary_tagline": "Guidelines and an **IANA** (Internet Assigned Numbers Authority) registry for national civic-address mappings in **PIDF-LO** (Presence Information Data Format-Location Object), including a complete Austrian mapping",
+  "problems": "Existing civic-address sources do not align with **PIDF-LO** (Presence Information Data Format-Location Object) elements, causing inconsistent mappings and potential misinterpretation without standardized guidance (§1). Prior **RFC** (Request for Comments) 4776 requested national considerations but defined neither their structure nor a publication mechanism (§1).",
+  "contributions": "Defines requirements, workflow, and element-by-element guidance for mapping source Fields to **PIDF-LO** elements, including `country`, `A1`–`A6`, `RD`, `HNO`/`HNS`, `LMK`/`LOC`/`NAM`, `FLR`, `ADDCODE`, `PC`, `PCN`, and more (§3–§4.2). Establishes an **IANA** (Internet Assigned Numbers Authority) “PIDF-LO Civic Address Considerations Registry” with record structure, registration template, and Expert Review procedure (§6.1, §6.1.1–§6.1.4). Registers Austria’s mapping and marks earlier subdivision examples in **RFC** (Request for Comments) 4776 as obsolete (§6.2–§6.3).",
+  "ng911_stage": "Caller device/Location Information Server"
+}

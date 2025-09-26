@@ -1,0 +1,6 @@
+{
+  "summary_tagline": "Adds dynamic motion elements to **PIDF-LO** (Presence Information Data Format-Location Object) for orientation, speed, and heading",
+  "problems": "The base **PIDF-LO** (Presence Information Data Format-Location Object) conveys only instantaneous physical location and cannot express movement characteristics like orientation, speed, or heading (§1). Precise, interoperable expression of directions requires clear angular semantics and a common coordinate reference system (**CRS**: Coordinate Reference System) (§3.1).",
+  "contributions": "Defines a `Dynamic` container for **PIDF-LO** (Presence Information Data Format-Location Object) with `orientation`, `speed` (meters/second), and `heading`, each optional (§3). Specifies placement rules: if associated with an instantaneous position, `Dynamic` MUST be in the same `location-info`; it MAY also appear without other location information (§3). Clarifies angle semantics (degrees, optional elevation; horizontal angles increase North→East) and constrains use to **WGS 84** (World Geodetic System 1984) `EPSG::4326`/`EPSG::4979` **CRS** values; provides an XML schema and registers a namespace and schema (§3.1, §4, §6).",
+  "ng911_stage": "Caller device/**LIS** (Location Information Server)"
+}

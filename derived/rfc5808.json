@@ -1,0 +1,21 @@
+{
+  "rfc": 5808,
+  "title": "Requirements for a Location-by-Reference Mechanism",
+  "abstract": "This document defines terminology and provides requirements relating to the Location-by-Reference approach using a location Uniform Resource Identifier (URI) to handle location information within signaling and other Internet messaging.  This document is not an Internet Standards Track specification; it is published for informational purposes.",
+  "status": "Informational",
+  "stream": "IETF",
+  "published": "May 2010",
+  "obsoletes": [],
+  "updated_by": [],
+  "obsoleted_by": [],
+  "summary": "Sets the stage for by-reference location (HELD dereference).",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc5808",
+      "https://datatracker.ietf.org/doc/rfc5808/"
+    ]
+  },
+  "raw_text_tokens": 6836,
+  "raw_text_chars": 32475,
+  "token_encoding": "cl100k_base"
+}

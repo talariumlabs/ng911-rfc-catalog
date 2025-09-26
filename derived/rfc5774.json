@@ -1,0 +1,21 @@
+{
+  "rfc": 5774,
+  "title": "Considerations for Civic Addresses in the Presence Information Data Format Location Object (PIDF-LO): Guidelines and IANA Registry Definition",
+  "abstract": "This document provides a guideline for creating civic address considerations documents for individual countries, as required by RFC 4776.  Furthermore, this document also creates an IANA Registry referring to such address considerations documents and registers such address considerations for Austria.  This memo documents an Internet Best Current Practice.",
+  "status": "Best Current Practice",
+  "stream": "IETF",
+  "published": "March 2010",
+  "obsoletes": [],
+  "updated_by": [],
+  "obsoleted_by": [],
+  "summary": "Guidance and registries for civic addressing in PIDF-LO.",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc5774",
+      "https://datatracker.ietf.org/doc/rfc5774/"
+    ]
+  },
+  "raw_text_tokens": 16156,
+  "raw_text_chars": 68468,
+  "token_encoding": "cl100k_base"
+}

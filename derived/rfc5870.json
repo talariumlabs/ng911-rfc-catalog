@@ -1,0 +1,21 @@
+{
+  "rfc": 5870,
+  "title": "A Uniform Resource Identifier for Geographic Locations ('geo' URI)",
+  "abstract": "This document specifies a Uniform Resource Identifier (URI) for geographic locations using the 'geo\\' scheme name.  A 'geo' URI identifies a physical location in a two- or three-dimensional coordinate reference system in a compact, simple, human-readable, and protocol-independent way.  The default coordinate reference system used is the World Geodetic System 1984 (WGS-84).",
+  "status": "Proposed Standard",
+  "stream": "IETF",
+  "published": "June 2010",
+  "obsoletes": [],
+  "updated_by": [],
+  "obsoleted_by": [],
+  "summary": "Standard URI form for lat/long; occasionally used in diagnostics.",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc5870",
+      "https://datatracker.ietf.org/doc/rfc5870/"
+    ]
+  },
+  "raw_text_tokens": 11769,
+  "raw_text_chars": 45943,
+  "token_encoding": "cl100k_base"
+}

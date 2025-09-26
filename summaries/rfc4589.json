@@ -1,0 +1,6 @@
+{
+  "summary_tagline": "Creates an **IANA** (Internet Assigned Numbers Authority) registry and **XML** (Extensible Markup Language) schema for standardized location type tokens",
+  "problems": "Protocols lacked a common, standardized set of place-type tokens to describe environments beyond raw civic/geospatial coordinates, limiting automated behavior and cross-language interoperability (§1). A controlled registration process was needed to extend terms without uncontrolled growth while ensuring conformance constraints (§1, §5.1).",
+  "contributions": "Defines a registry of location type tokens (e.g., `airport`, `public`, `restaurant`, `unknown`) and an accompanying **XML** (Extensible Markup Language) schema/namespace `urn:ietf:params:xml:ns:location-type` with elements typed mostly as `empty` and `other` as `Note_t` supporting `xml:lang` (§3, §4). Establishes **IANA** (Internet Assigned Numbers Authority) procedures: Expert Review for additions/updates and a requirement that tokens conform to XML Name character rules (§5.1). Registers a **URN** (Uniform Resource Name) sub-namespace and publishes the schema for reuse by other specifications (§5.2–§5.3). Clarifies that tokens can be used either as protocol constants or as XML elements referenced by other schemas (§4).",
+  "ng911_stage": ""
+}

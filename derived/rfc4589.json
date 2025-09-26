@@ -1,0 +1,21 @@
+{
+  "rfc": 4589,
+  "title": "Location Types Registry",
+  "abstract": "This document creates a registry for describing the types of places a human or end system might be found.  The registry is then referenced by other protocols that need a common set of location terms as protocol constants.  Examples of location terms defined in this document include aircraft, office, and train station.",
+  "status": "Proposed Standard",
+  "stream": "IETF",
+  "published": "July 2006",
+  "obsoletes": [],
+  "updated_by": [],
+  "obsoleted_by": [],
+  "summary": "Registry of standardized location-type labels used in PIDF-LO.",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc4589",
+      "https://datatracker.ietf.org/doc/rfc4589/"
+    ]
+  },
+  "raw_text_tokens": 5628,
+  "raw_text_chars": 24037,
+  "token_encoding": "cl100k_base"
+}

@@ -1,0 +1,21 @@
+{
+  "rfc": 7378,
+  "title": "Trustworthy Location",
+  "abstract": "The trustworthiness of location information is critically important for some location-based applications, such as emergency calling or roadside assistance.\n\n This document describes threats to conveying location, particularly for emergency calls, and describes techniques that improve the reliability and security of location information. It also provides guidelines for assessing the trustworthiness of location information.",
+  "status": "Informational",
+  "stream": "IETF",
+  "published": "December 2014",
+  "obsoletes": [],
+  "updated_by": [],
+  "obsoleted_by": [],
+  "summary": "Guidance on assuring integrity and provenance of location.",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc7378",
+      "https://datatracker.ietf.org/doc/rfc7378/"
+    ]
+  },
+  "raw_text_tokens": 16666,
+  "raw_text_chars": 75402,
+  "token_encoding": "cl100k_base"
+}

@@ -1,0 +1,23 @@
+{
+  "rfc": 5985,
+  "title": "HTTP-Enabled Location Delivery (HELD)",
+  "abstract": "This document defines a Layer 7 Location Configuration Protocol (L7 LCP) and describes the use of HTTP and HTTP/TLS as transports for the L7 LCP.  The L7 LCP is used for retrieving location information from a server within an access network.  It includes options for retrieving location information in two forms: by value and by reference.  The protocol is an extensible application-layer protocol that is independent of the session layer.",
+  "status": "Proposed Standard",
+  "stream": "IETF",
+  "published": "September 2010",
+  "obsoletes": [],
+  "updated_by": [
+    7840
+  ],
+  "obsoleted_by": [],
+  "summary": "Endpoint obtains location (by-value or reference) from a LIS over HTTP.",
+  "provenance": {
+    "source_urls": [
+      "https://www.rfc-editor.org/rfc/rfc5985",
+      "https://datatracker.ietf.org/doc/rfc5985/"
+    ]
+  },
+  "raw_text_tokens": 20953,
+  "raw_text_chars": 86914,
+  "token_encoding": "cl100k_base"
+}
