@@ -1,265 +1,215 @@
-# NG911 RFC Catalog — Developer Guide
+# NG911 RFC Catalog
 
-**What this is.** A repo‑centric, Python‑only project that indexes NG911‑relevant RFCs, generates concise implementation‑oriented summaries, and renders a searchable website with MkDocs.
-
-**Why it exists.** Implementers shouldn’t hunt across ECRIT/GEOPRIV/SIPCORE to find the right spec; this site organizes them by role (representation, acquisition, routing, conveyance, framework, privacy) and links the concrete on‑the‑wire artifacts.
-
----
-
-## Quick start (TL;DR)
-
-```bash
-# 1) Clone & enter
-git clone https://github.com/<you>/ng911-rfcsite.git
-cd ng911-rfcsite
-
-# 2) Create a Python 3.11+ venv and install
-python3 -m venv .venv && source .venv/bin/activate
-pip install -U pip
-pip install -e .
-
-# 3) Generate derived data, then build & preview the site
-rfcsite derive
-rfcsite serve   # opens MkDocs dev server on http://127.0.0.1:8000
-```
-
-> **No Node, no Poetry.** Everything runs with standard Python + MkDocs.
-
----
-
-## First principles
-
-1. **Content is data.** Humans edit a small **seed index** (`data/seed-index.json`), which lists in‑scope RFCs and their facet tags. Everything else is **derived** by scripts into `derived/`.
-2. **Single command surface.** A Python CLI (`rfcsite`) orchestrates fetch → extract → summarize → validate → build.
-3. **Reproducible builds.** CI re‑derives data and builds pages; nothing hand‑edits `derived/`.
-
-**Term definitions (one liners).**
-
-* **Seed index**: hand‑curated list of relevant RFCs with minimal metadata and facet tags.
-* **Derived data**: machine‑generated facts (status, updates), extracted artifacts, and LLM summaries.
-* **Artifact**: a named on‑wire item (e.g., SIP header, MIME type, URN label, DHCP option, XML element/namespace).
-
----
-
-## Repository layout
-
-```
-.
-├─ data/
-│  ├─ seed-index.json            # human‑edited catalog
-│  └─ seed-index.schema.json     # schema for the seed
-├─ derived/                      # machine‑generated JSON (do not edit)
-│  └─ rfcNNNN.json
-├─ tools/                        # Python package (the CLI + helpers)
-│  ├─ __init__.py
-│  ├─ cli.py                     # rfcsite entrypoint (Typer)
-│  ├─ fetcher.py                 # Datatracker/RFC Editor/IANA pulls
-│  ├─ extractor.py               # RFC section/artefact extraction
-│  ├─ summarizer.py              # LLM summaries (optional; gated by env)
-│  ├─ validator.py               # jsonschema + guardrails
-│  └─ render_hooks.py            # helpers for docs generation
-├─ docs/                         # hand‑written pages for MkDocs
-│  ├─ index.md
-│  ├─ about.md
-│  └─ assets/
-│     ├─ styles.css
-│     └─ catalog.js              # tiny client‑side filter; vendored
-├─ docs_gen/
-│  └─ build_catalog.py           # JSON → Markdown at build time
-├─ mkdocs.yml                    # site config
-├─ pyproject.toml                # Python package + CLI definitions
-└─ .github/workflows/            # CI: validate, preview, deploy, refresh
-   ├─ pr.yml
-   ├─ deploy.yml
-   └─ refresh.yml
-```
+A static site (MkDocs + Python tools) that lists, categorizes, and summarizes NG911-relevant RFCs.
+Pages are generated from a small seed file, enriched with metadata from RFC Editor / IETF Datatracker, and (optionally) augmented with AI summaries.
 
 ---
 
 ## Requirements
 
-* **Python**: 3.11 or newer.
-* **Git**: for cloning and CI.
-* **MkDocs**: installed via Python dependencies (no Node/npm).
-
-Optional for summaries: an LLM provider key (e.g., `OPENAI_API_KEY`).
+- Python 3.10+
+- `pip` (or `uv`, `pipx`, etc.)
+- An OpenAI API key **only** if you want to generate summaries (the repo ships with prebuilt `derived/` and `summaries/` so you can explore without calling any APIs)
 
 ---
 
 ## Installation
 
-### Option A: Local virtualenv (recommended)
-
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -U pip
-pip install -e .
-```
+# 1) Create and activate a virtualenv
+python -m venv .venv
+source .venv/bin/activate
 
-### Option B: pipx (isolated user install)
+# 2) Install the project (editable) + dev extras
+pip install -e .[dev]
 
-```bash
-pipx install -e .
-```
-
-**Upgrade deps later**
-
-```bash
-pip install -U -e .
+# 3) Copy the config template and edit it
+cp .env.sample .env
+# then edit .env (see Configuration below)
 ```
 
 ---
 
-## The `rfcsite` CLI
+## Configuration
 
-**`rfcsite derive`** — end‑to‑end derivation (fetch → extract → summarize → validate).
-**`rfcsite validate`** — schema/guardrail checks only.
-**`rfcsite build`** — build static site (`mkdocs build --strict`).
-**`rfcsite serve`** — live‑reload preview (`mkdocs serve`).
-**`rfcsite fetch`** — metadata pulls only (no LLM).
-**`rfcsite summarize`** — (optional) run LLM summarization pass.
-**`rfcsite clean`** — remove cached HTTP responses and regenerate.
+All configuration lives in `.env`. A template `.env.sample` is included.
 
-Example:
+Minimum settings to enable summaries:
 
-```bash
-# Fast iteration without LLM
-rfcsite fetch && rfcsite validate && rfcsite serve
+```
+OPENAI_API_KEY=sk-...                 # your key (required only if summarizing)
+RFCSITE_SUMMARY_ENABLED=1              # gate to enable the summarizer
+RFCSITE_SUMMARY_MODEL=gpt-4o           # any text-capable model you have
+RFCSITE_SUMMARY_PROMPT_ID=mpt_...      # your stored prompt ID
+RFCSITE_SUMMARY_PROMPT_VERSION=1       # your stored prompt version
 ```
 
-Environment toggles:
+HTTP/cache knobs (optional):
 
-* `RFSITE_CACHE_DIR` — where HTTP responses are cached (ETag/Last‑Modified aware).
-* `RFSITE_TIMEOUT` — HTTP timeout (seconds).
-* `OPENAI_API_KEY` / `RFSITE_SUMMARY_MODEL` — enable and configure summarization.
-* `RFSITE_SUMMARY_DISABLE=1` — force summaries off in CI.
-
----
-
-## Data model (what lives where)
-
-**Seed (human‑owned).**
-
-* `data/seed-index.json` — one object per RFC with: `rfc`, `title`, `wg`, `facets`, `priority`, `urls`, `ng911_use`.
-
-**Derived (machine‑owned).**
-
-* `derived/rfcNNNN.json` — canonical fields: `status`, `stream`, `published`, `updated_by/obsoletes`, `abstract`, `sections_used`, `artifacts` (MIME types, SIP headers, XML elems, URNs, DHCP options, DNS labels), optional `iana_registries`, `references`, `summary` (problem/mechanism/artifacts/ng911_use/gotchas), `provenance` (source URLs, model, prompt version, input hash), `validation` (schema_ok, guardrails), `last_checked`.
-
-**Schemas.**
-
-* `data/seed-index.schema.json` and `derived/rfc.schema.json` enforce contracts; CI validates both.
-
----
-
-## How to add or update RFCs
-
-1. **Edit the seed.** Add an entry to `data/seed-index.json` (facet tags ≤ 3; keep scope NG911‑relevant).
-2. **Derive.** Run `rfcsite derive`. This pulls metadata, extracts sections/artifacts, drafts summaries, and validates output.
-3. **Review.** Inspect diffs in `derived/`; commit only if they look correct. Summaries carry `provenance` fields.
-4. **Build.** `rfcsite build` and open `site/` or run `rfcsite serve`.
-5. **Submit.** Open a PR; CI will rebuild and attach a preview.
-
----
-
-## Rendering the site
-
-* **MkDocs** is configured in `mkdocs.yml` (Material theme).
-* **Programmatic pages**: `docs_gen/build_catalog.py` generates one Markdown page per RFC from `derived/*.json` during the MkDocs build.
-* **UI**: a tiny `docs/assets/catalog.js` enables client‑side filtering/sorting by facets, WG, status, year.
-
-Local build:
-
-```bash
-rfcsite build          # outputs to site/
-rfcsite serve          # live preview
+```
+RFCSITE_CACHE_DIR=.cache/http
+RFCSITE_CACHE_TTL=0        # 0=revalidate via ETag/Last-Modified; >0 TTL seconds; -1 never revalidate
+RFCSITE_TIMEOUT=20
 ```
 
 ---
 
-## Continuous Integration (GitHub Actions)
+## ChatGPT / OpenAI setup
 
-* **PR validation (`.github/workflows/pr.yml`)**: run `derive → validate → mkdocs build`; upload a preview artifact.
-* **Deploy (`deploy.yml`)**: on merge to `main`, re‑derive and publish to GitHub Pages.
-* **Refresh (`refresh.yml`)**: scheduled job (e.g., daily) re‑fetches Datatracker/IANA; if metadata or registries changed, it opens an automated PR updating `derived/`.
+1. **API Key.** Create one in your OpenAI account and set `OPENAI_API_KEY` in `.env`.
+2. **Stored Prompt.** This project uses a **stored prompt** (a reusable instruction object) rather than inlining instructions.
+   - A sample prompt is included at `data/prompt.sample.json` to show the expected content/shape.
+   - Create a stored prompt in your own workspace that emits the required JSON:
+     ```json
+     {
+       "summary_tagline": "...",
+       "problems": "...",
+       "contributions": "...",
+       "ng911_stage": "..."
+     }
+     ```
+   - Put its identifiers into `.env`:
+     ```
+     RFCSITE_SUMMARY_PROMPT_ID=mpt_...
+     RFCSITE_SUMMARY_PROMPT_VERSION=1
+     ```
+3. **Model.** Set `RFCSITE_SUMMARY_MODEL` (e.g., `gpt-4o`). Token/character counts are computed for cost planning.
 
-All workflows use Python 3.11 and `pip install -e .`.
+You can skip all of this and still build the site using the checked-in `derived/` and `summaries/`.
 
 ---
 
-## The tools (what each module does)
+## Commands
 
-* **`tools/fetcher.py`** — pulls authoritative metadata from IETF Datatracker & RFC Editor; fetches IANA registry XML/CSV and joins artifact references to RFCs; caches with ETag revalidation.
-* **`tools/extractor.py`** — extracts structured sections (prefer RFCXML; fallback to HTML/TXT) and parses IANA Considerations / Security Considerations; discovers artifacts (MIME types, SIP headers, URNs, DHCP options, XML namespaces, DNS labels).
-* **`tools/summarizer.py`** — optional LLM pass that emits strict JSON summaries; records model, prompt version, and input hashes for reproducibility.
-* **`tools/validator.py`** — validates JSON against schemas; applies guardrails (required terms per facet, no unknown headers/URNs, working links); fails on drift or hallucinations.
-* **`tools/render_hooks.py`** — helpers used by `docs_gen/build_catalog.py` to format badges, cross‑links, and artifact lists.
+All commands are exposed via the `rfcsite` CLI (installed by `pip install -e .`).
 
----
-
-## Configuration & secrets
-
-Create a `.env` (optional) or set environment variables in your shell/CI:
+### 1) Derive metadata (`derived/`)
 
 ```bash
-# Network
-export RFSITE_CACHE_DIR=.cache/http
-export RFSITE_TIMEOUT=20
-
-# Summaries (optional)
-export OPENAI_API_KEY=sk-...
-export RFSITE_SUMMARY_MODEL=gpt-5-thinking-2025-09
+rfcsite derive
 ```
 
-> By default, summaries are disabled if no API key is present. You can always run `fetch`/`validate`/`build` without LLMs.
+- Fetches/merges RFC Editor + Datatracker metadata.
+- Computes plaintext character and token estimates.
+- Writes `derived/rfcNNNN.json`.
+
+Uses an on-disk HTTP cache (`.cache/http`) so repeated runs don’t hammer upstream.
+
+### 2) Summarize RFCs (`summaries/`)
+
+```bash
+# Single RFC
+rfcsite summarize --rfc 4119
+
+# Multiple RFCs (comma-separated or repeated flags)
+rfcsite summarize --rfc 4119,6442,5986
+rfcsite summarize --rfc 4119 --rfc 6442 --rfc 5986
+
+# Overwrite existing summaries
+rfcsite summarize --rfc 4119 --force
+```
+
+- Sends the **entire RFC plaintext** to your stored prompt.
+- Writes `summaries/rfcNNNN.md` containing a **single JSON object** with the fields above.
+- The RFC page generator renders a **“Summary (Generated with AI)”** section using those fields.
+
+### 3) Build / Serve the site
+
+```bash
+# One-off build to site/
+rfcsite build
+
+# Dev server with live reload
+rfcsite serve
+```
+
+- Page generators in `docs_gen/` create per-RFC pages under `rfc/` (virtual docs tree) and a catalog page grouped by categories.
+- The site uses MkDocs Material with a few CSS tweaks in `docs/assets/styles.css`.
+
+### 4) Cache inspection (optional)
+
+```bash
+rfcsite ls-cache                 # table
+rfcsite ls-cache --json | jq .   # machine-readable
+```
+
+---
+
+## Data lifecycle
+
+1. **Edit the catalog:** `data/seed-index.json` (fields: `rfc`, `title`, `categories`, `priority`, `summary`).
+2. **Refresh metadata:** `rfcsite derive` → updates `derived/`.
+3. **Refresh AI summaries:** `rfcsite summarize` → updates `summaries/`.
+4. **Rebuild site:** `rfcsite build` or `rfcsite serve`.
+
+**Regeneration-friendly:** `derived/` and `summaries/` are **checked in** so users can experiment without fetching or calling OpenAI.
+You can delete and regenerate at any time:
+
+```bash
+rm -rf derived/ summaries/ .cache/http/ site/
+rfcsite derive
+rfcsite summarize --rfc 4119,6442,5986
+rfcsite build
+```
+
+---
+
+## Validation
+
+- Seed index schema: `seed-index.schema.json` validates renamed fields (`categories`, `summary`) and removed fields (`wg`, `urls`).
+- Derived record schema: `derived-rfc.schema.json` validates merged metadata, provenance, and token/char counts.
+
+Run your preferred validator (e.g., `jsonschema`) in CI or locally.
+
+---
+
+## How the build works (high level)
+
+1. **Derive** collects RFC metadata and writes `derived/rfc*.json`.
+2. **Summarize** (optional) writes `summaries/rfc*.md` (JSON payloads).
+3. **MkDocs build** runs generator scripts (`docs_gen/`) that:
+   - Create per-RFC pages (title, status, dates, canonical links, token estimates).
+   - Inject the AI summary fields.
+   - Build the catalog page grouped by category, with a short tagline under each item.
 
 ---
 
 ## Troubleshooting
 
-* **No XML for an older RFC**: extractor will automatically fall back to Datatracker HTML, then TXT.
-* **CI rate‑limited**: increase cache TTL and ensure `If-None-Match`/`If-Modified-Since` are respected; re‑run with `RFSITE_TIMEOUT=30`.
-* **Validation fails (unknown artifact)**: check the RFC’s IANA section; if the name isn’t in a known registry, add an allow‑list entry with a comment and link.
-* **MkDocs build fails**: run `rfcsite validate` first; builds are `--strict` and will stop on schema errors.
+- **Summaries not appearing**
+  Ensure `summaries/rfcNNNN.md` exists and is valid JSON (no stray text outside the object). Rebuild after generating.
 
----
+- **401/403 from OpenAI**
+  Check `OPENAI_API_KEY` is visible to the process. Try:
+  ```bash
+  python -c "import os; print(bool(os.getenv('OPENAI_API_KEY')))"
+  ```
 
-## Optional: Makefile shortcuts
-
-If you like short commands, add this minimal `Makefile`:
-
-```make
-.PHONY: derive build serve validate
-derive: ; rfcsite derive
-validate: ; rfcsite validate
-build: ; rfcsite build
-serve: ; rfcsite serve
-```
-
-Then:
-
-```bash
-make derive && make serve
-```
+- **Slow builds / rate limits**
+  Verify the HTTP cache is populating: `rfcsite ls-cache`. Keep `RFCSITE_CACHE_TTL=0` to revalidate cheaply via ETag/Last-Modified.
 
 ---
 
 ## Contributing
 
-* Keep the seed index tight: NG911‑specific or directly supporting emergency location/routing.
-* Prefer small PRs: one feature or a handful of RFCs per PR.
-* All summaries require human review before publication; use the PR template checklist.
+- Add or correct entries in `data/seed-index.json`.
+- Improve generators in `docs_gen/`.
+- Keep PRs small and include a `rfcsite derive && rfcsite build` run before pushing to catch schema/link issues.
 
 ---
 
-## Glossary
+## What's in this repository
 
-* **Facet** — a functional role in the NG911 pipeline used to filter/group RFCs (Representation, Acquisition, Routing, Conveyance, Framework, Privacy).
-* **Seed index** — initial hand‑curated list of in‑scope RFCs with minimal metadata and facet tags.
-* **Derived data** — machine‑generated facts and summaries produced from canonical sources.
-* **Artifact** — a concrete, named on‑wire identifier (e.g., `Geolocation` SIP header, `application/pidf+xml`, `urn:service:sos.*`, DHCP Civic option, XML namespace/element).
-* **IANA registry** — the official database of protocol parameters; RFCs create/update entries here via IANA Considerations.
-
----
-
-**License & acknowledgments.** RFC metadata and registry data are used under the respective IETF/IANA terms; do not republish full RFC content. This repo contains only derived facts, short summaries, and links to the canonical sources.
+```text
+data/
+  seed-index.json           # human-maintained catalog (categories, priority, one-line summary)
+  prompt.sample.json        # example stored prompt content/shape for OpenAI
+derived/                    # generated per-RFC JSON (safe to delete; can be regenerated)
+summaries/                  # generated AI summaries as JSON-in-MD (safe to delete; can be regenerated)
+docs/                       # MkDocs content (home/about/assets); RFC pages are generated at build
+docs_gen/                   # build-time generators (mkdocs-gen-files): rfc pages, catalog, nav
+tools/                      # CLI + libraries (HTTP cache, fetchers, summarizer, settings)
+mkdocs.yml                  # site configuration (Material theme, plugins)
+.env.sample                 # configuration template to copy to .env
+README.md                   # this file
+```
