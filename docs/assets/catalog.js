@@ -3,11 +3,11 @@
 // Expects:
 //  - a container with id="catalog"
 //  - an input with id="catalog-search" (optional)
-//  - a select with id="catalog-facet"   (optional)
+//  - a select with id="catalog-category"   (optional)
 // Each RFC card should have data attributes:
 //  - data-title="RFC 6442 — Location Conveyance for SIP"
 //  - data-rfc="6442"
-//  - data-facets="Representation,Conveyance"  (comma-separated)
+//  - data-categories="Representation,Conveyance"  (comma-separated)
 
 (function () {
   const $ = document.querySelector.bind(document);
@@ -17,12 +17,12 @@
   if (!root) return; // Only run on pages that include a catalog
 
   const searchEl = $("#catalog-search");
-  const facetEl = $("#catalog-facet");
+  const categoryEl = $("#catalog-category");
 
-  function matches(el, term, facetVal) {
+  function matches(el, term, categoryVal) {
     const title = (el.getAttribute("data-title") || "").toLowerCase();
     const num = (el.getAttribute("data-rfc") || "").toLowerCase();
-    const facets = (el.getAttribute("data-facets") || "")
+    const categories = (el.getAttribute("data-categories") || "")
       .split(",")
       .map((s) => s.trim());
 
@@ -33,23 +33,23 @@
       // Allow "rfc6442" or "6442" style queries:
       ("rfc" + num).includes(term.replace(/\s+/g, ""));
 
-    const facetOk = !facetVal || facets.includes(facetVal);
+    const categoryOk = !categoryVal || categories.includes(categoryVal);
 
-    return termOk && facetOk;
+    return termOk && categoryOk;
   }
 
   function applyFilters() {
     const term = (searchEl && searchEl.value.trim().toLowerCase()) || "";
-    const facetVal = (facetEl && facetEl.value) || "";
+    const categoryVal = (categoryEl && categoryEl.value) || "";
 
     $$("#catalog .rfc-card").forEach((card) => {
-      card.style.display = matches(card, term, facetVal) ? "" : "none";
+      card.style.display = matches(card, term, categoryVal) ? "" : "none";
     });
   }
 
   // Wire up events (if the controls exist)
   if (searchEl) searchEl.addEventListener("input", applyFilters);
-  if (facetEl) facetEl.addEventListener("change", applyFilters);
+  if (categoryEl) categoryEl.addEventListener("change", applyFilters);
 
   // Initial render
   applyFilters();

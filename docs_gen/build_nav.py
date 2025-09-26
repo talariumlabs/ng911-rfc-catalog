@@ -3,7 +3,8 @@ import glob
 from pathlib import Path
 from mkdocs_gen_files import Nav, open as mopen
 import json
-from tools.lib.categories import FACETS
+from tools.lib.categories import CATEGORIES
+from tools.lib.log import info
 
 nav = Nav()
 nav["Home"] = "index.md"
@@ -19,25 +20,25 @@ nav["Browse All"] = "catalog.md"
 
 seed = json.loads(Path("data/seed-index.json").read_text(encoding="utf-8"))
 
-facet_to_rfcs: dict[str, list[int]] = {f: [] for f in FACETS}
-unknown_facets = set() # Encountered facets not in the predefined list of FACETS
+category_to_rfcs: dict[str, list[int]] = {f: [] for f in CATEGORIES}
+unknown_categories = set() # Encountered categories not in the predefined list of CATEGORIES
 for row in seed:
     r = int(row["rfc"])
-    for f in row.get("facets", []):
-        if f in facet_to_rfcs:
-            facet_to_rfcs[f].append(r)
+    for f in row.get("categories", []):
+        if f in category_to_rfcs:
+            category_to_rfcs[f].append(r)
         else:
-            unknown_facets.add(f) # Track unexpected facets
+            unknown_categories.add(f) # Track unexpected categories
 
-if unknown_facets:
+if unknown_categories:
     raise ValueError(
-        f"Unknown facet(s) in seed-index.json: {', '.join(sorted(unknown))}. "
-        f"Allowed facets: {FACETS}"
+        f"Unknown category(s) in seed-index.json: {', '.join(sorted(unknown))}. "
+        f"Allowed categories: {CATEGORIES}"
     )
 
-for facet in FACETS:
-    for r in sorted(set(facet_to_rfcs[facet])):
-        nav["RFCs by Category", facet, f"RFC {r}"] = f"rfc/{r}.md"
+for category in CATEGORIES:
+    for r in sorted(set(category_to_rfcs[category])):
+        nav["RFCs by Category", category, f"RFC {r}"] = f"rfc/{r}.md"
 
 # Emit a literate nav file that the plugin will read
 with mopen("SUMMARY.md", "w") as f:

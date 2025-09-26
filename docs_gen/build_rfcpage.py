@@ -9,13 +9,13 @@ seed = {int(x["rfc"]): x for x in json.loads(Path("data/seed-index.json").read_t
 
 seed = {int(x["rfc"]): x for x in json.loads(Path("data/seed-index.json").read_text("utf-8"))}
 
-FACET_CLASS = {
+CATEGORY_CLASS = {
     "Representation": "rep", "Acquisition": "acq", "Routing": "rte",
     "Conveyance": "conv", "Framework": "frm", "Privacy": "priv",
 }
 
 def _badge(f):
-    return f'<span class="badge {FACET_CLASS.get(f, '')}">{f}</span>'
+    return f'<span class="badge {CATEGORY_CLASS.get(f, '')}">{f}</span>'
 
 def _year(published: str) -> str:
     m = re.search(r"\b(19|20)\d{2}\b", published or "")
@@ -30,7 +30,7 @@ for path in sorted(glob.glob("derived/rfc*.json"), key=lambda p: int(Path(p).ste
     abstract = data.get("abstract") or ""
     status = data.get("status","")
     published = data.get("published","")
-    facets = srow.get("facets", [])
+    categories = srow.get("categories", [])
     ng911 = srow.get("ng911_use","")
 
     md = []
@@ -39,8 +39,8 @@ for path in sorted(glob.glob("derived/rfc*.json"), key=lambda p: int(Path(p).ste
 
     if meta:
         md.append(meta + "\n")
-    if facets:
-        md.append('<div class="badges">' + " ".join(_badge(f) for f in facets) + "</div>\n")
+    if categories:
+        md.append('<div class="badges">' + " ".join(_badge(f) for f in categories) + "</div>\n")
     if abstract:
         md.append("**Abstract**: " + abstract + "\n")
     #if ng911:
