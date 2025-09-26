@@ -4,13 +4,10 @@ from pathlib import Path
 import json
 
 from tools.lib.log import info, warn
-from tools.lib.settings import SUMMARY_ENABLED
+from tools.lib.settings import SUMMARY_ENABLED, SUMMARY_PROMPT_ID, SUMMARY_PROMPT_VERSION
 from tools.lib.rfceditor import load_rfc_text
 from openai import OpenAI
 
-# Stored prompt (system prompt you created for this project)
-PROMPT_ID = "pmpt_68d5c6c110f48194826b073ebec999320b72462fad6819ba"
-PROMPT_VERSION = "1"
 
 SUM_OUT = Path("summaries")
 
