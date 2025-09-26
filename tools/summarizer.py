@@ -14,7 +14,7 @@ SUM_OUT = Path("summaries")
 
 def _client() -> OpenAI:
     if not SUMMARY_ENABLED:
-        raise RuntimeError("summarizer disabled: set OPENAI_API_KEY and RFSITE_SUMMARY_ENABLED=1 in your environment")
+        raise RuntimeError("summarizer disabled: set OPENAI_API_KEY and RFCSITE_SUMMARY_ENABLED=1 in your environment")
     return OpenAI()
 
 

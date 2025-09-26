@@ -35,7 +35,7 @@ def _fetch_with_cache(url: str) -> tuple[bytes, dict]:
     if CACHE_ONLY:
         if body_p.exists():
             return body_p.read_bytes(), meta
-        raise RuntimeError(f"cache-miss for {url} with RFSITE_CACHE_ONLY=1")
+        raise RuntimeError(f"cache-miss for {url} with RFCSITE_CACHE_ONLY=1")
 
     # TTL: if entry is fresh, use it without a network request
     if body_p.exists() and meta.get("fetched_at") is not None and CACHE_TTL > 0:

@@ -7,7 +7,7 @@ def _as_bool(v: str | None) -> bool:
 
 def _load_dotenv():
     # Prefer python-dotenv if installed; otherwise use a minimal fallback.
-    path = Path(os.getenv("RFSITE_ENV_FILE", ".env"))
+    path = Path(os.getenv("RFCSITE_ENV_FILE", ".env"))
     try:
         from dotenv import load_dotenv  # optional dependency
         load_dotenv(dotenv_path=path)
@@ -26,13 +26,13 @@ def _load_dotenv():
 _load_dotenv()
 
 # Timeout grade period for HTTP requests
-TIMEOUT      = float(os.getenv("RFSITE_TIMEOUT", "20"))
+TIMEOUT      = float(os.getenv("RFCSITE_TIMEOUT", "20"))
 # # Cache directory for upstream pages (e.g., Datatracker, RFC Editor, etc.)
-CACHE_DIR    = os.getenv("RFSITE_CACHE_DIR", ".cache/http")
+CACHE_DIR    = os.getenv("RFCSITE_CACHE_DIR", ".cache/http")
 # If True, never initiate HTTP requests (so a cache miss becomes a runtime error)
-CACHE_ONLY   = _as_bool(os.getenv("RFSITE_CACHE_ONLY", "0"))
+CACHE_ONLY   = _as_bool(os.getenv("RFCSITE_CACHE_ONLY", "0"))
 # Cache validity in seconds (0 = always bypass cache)
-CACHE_TTL    = int(os.getenv("RFSITE_CACHE_TTL", "0"))
-SUMMARY_ENABLED = _as_bool(os.getenv("RFSITE_SUMMARY_ENABLED", "0")) or bool(os.getenv("OPENAI_API_KEY"))
-SUMMARY_PROMPT_ID       = os.getenv("RFSITE_SUMMARY_PROMPT_ID", "mpt_68d5c6c110f48194826b073ebec999320b72462fad6819ba")
-SUMMARY_PROMPT_VERSION  = os.getenv("RFSITE_SUMMARY_PROMPT_VERSION", "1")
+CACHE_TTL    = int(os.getenv("RFCSITE_CACHE_TTL", "0"))
+SUMMARY_ENABLED = _as_bool(os.getenv("RFCSITE_SUMMARY_ENABLED", "0")) or bool(os.getenv("OPENAI_API_KEY"))
+SUMMARY_PROMPT_ID       = os.getenv("RFCSITE_SUMMARY_PROMPT_ID", "mpt_68d5c6c110f48194826b073ebec999320b72462fad6819ba")
+SUMMARY_PROMPT_VERSION  = os.getenv("RFCSITE_SUMMARY_PROMPT_VERSION", "1")
