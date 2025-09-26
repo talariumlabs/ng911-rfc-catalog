@@ -9,7 +9,7 @@ def _load(path: str) -> dict | None:
 
 def validate_all() -> None:
     seed_schema = _load("data/seed-index.schema.json")
-    rfc_schema  = _load("derived/rfc.schema.json")
+    rfc_schema  = _load("data/rfc.schema.json")
     if seed_schema:
         validate(json.loads(Path("data/seed-index.json").read_text()), seed_schema)
         info("seed-index.json ✓")
@@ -20,4 +20,4 @@ def validate_all() -> None:
             validate(json.loads(p.read_text()), rfc_schema)
         info("derived/*.json ✓")
     else:
-        info("derived/rfc.schema.json not found (skipping)")
+        info("data/rfc.schema.json not found (skipping)")

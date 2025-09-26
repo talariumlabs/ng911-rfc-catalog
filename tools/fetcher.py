@@ -50,42 +50,13 @@ def _merge(seed_row: dict, rfce: dict, dt: dict, rel: dict) -> dict:
         "obsoletes": rel.get("obsoletes") or rfce.get("obsoletes", []),
         "updated_by": rel.get("updated_by") or rfce.get("updated_by", []),
         "obsoleted_by": rel.get("obsoleted_by") or rfce.get("obsoleted_by", []),
-        "sections_used": [],
-        "artifacts": {
-            "mime_types": [],
-            "sip_headers": [],
-            "xml_elems": [],
-            "urns": [],
-            "dhcp_options": [],
-            "dns_labels": []
-        },
-        "iana_registries": [],
-        "references": {
-            "normative": [],
-            "informative": []
-        },
-        "summary": {
-            "artifacts": [],
-            "ng911_use": seed_row.get("ng911_use", ""),
-            "gotchas": []
-        },
+        "summary": seed_row.get("summary", ""),
         "provenance": {
             "source_urls": [
                 urls["rfc_editor"],
                 urls["datatracker"]
             ],
-            "model": "",
-            "prompt_version": "",
-            "input_hash": ""
-        },
-        "validation": {
-            "schema_ok": True, #TODO
-            "guardrails": {
-                "required_terms_present": [],
-                "unknown_artifacts": [],
-                "links_ok": True
-        }},
-        "last_checked": ""
+        }
     }
 
     # --- Add raw text token statistics (for chunking/cost planning) ---

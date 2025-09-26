@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/seed-index.schema.json",
+  "title": "NG911 RFC Seed Index",
+  "description": "Human-maintained list of NG911-relevant RFCs.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["rfc", "title", "categories", "priority", "summary"],
+    "properties": {
+      "rfc": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "RFC number (integer)."
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+          "description": "Official RFC title (used informationally here)."
+      },
+      "categories": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "Representation",
+            "Acquisition",
+            "Routing",
+            "Conveyance",
+            "Framework",
+            "Privacy"
+          ]
+        },
+        "description": "Authoritative categories applicable to this RFC."
+      },
+      "priority": {
+        "type": "string",
+        "enum": ["core", "supporting"],
+        "description": "Importance in NG911 context."
+      },
+      "summary": {
+        "type": "string",
+        "minLength": 1,
+        "description": "One-line human summary of NG911 relevance."
+      }
+    }
+  },
+  "examples": [
+    [
+      {
+        "rfc": 4119,
+        "title": "A Presence-based GEOPRIV Location Object Format (PIDF-LO)",
+        "categories": ["Representation"],
+        "priority": "core",
+        "summary": "Base XML format (PIDF-LO) for conveying location."
+      }
+    ]
+  ]
+}
